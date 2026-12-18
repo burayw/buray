@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html itemscope itemtype="http://schema.org/WebPage" lang="zh">
+  <head>
+    
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+    <meta name="robots" content="noodp" />
+    <title>家庭主机远程唤醒与远程串流实战指南 - Buray&#39;s Blog</title><meta name="author" content="Buray">
+<meta name="description" content=" 场景：家中有一台台式游戏主机（局域网内用 Sunshine &#43; Moonlight 串流），一台 24 小时开机的威联通 NAS。目标是在外网用手机或笔记本远程唤醒主机并串流使用，全程以图形界面操作为主。
+实施时间：2026-12-13 至 2026-12-18。整理日期：2026-12-18。
+"><meta name="keywords" content='威联通, NAS, WoL, EasyTier, Moonlight, 远程串流'>
+  <meta itemprop="name" content="家庭主机远程唤醒与远程串流实战指南">
+  <meta itemprop="description" content="场景：家中有一台台式游戏主机（局域网内用 Sunshine &#43; Moonlight 串流），一台 24 小时开机的威联通 NAS。目标是在外网用手机或笔记本远程唤醒主机并串流使用，全程以图形界面操作为主。
+实施时间：2026-12-13 至 2026-12-18。整理日期：2026-12-18。">
+  <meta itemprop="datePublished" content="2026-12-18T00:00:00+00:00">
+  <meta itemprop="dateModified" content="2026-12-18T00:00:00+00:00">
+  <meta itemprop="wordCount" content="4618">
+  <meta itemprop="keywords" content="威联通,NAS,WoL,EasyTier,Moonlight,远程串流"><meta property="og:url" content="https://buray.top/posts/wol-easytier-moonlight/">
+  <meta property="og:site_name" content="Buray&#39;s Blog">
+  <meta property="og:title" content="家庭主机远程唤醒与远程串流实战指南">
+  <meta property="og:description" content="场景：家中有一台台式游戏主机（局域网内用 Sunshine &#43; Moonlight 串流），一台 24 小时开机的威联通 NAS。目标是在外网用手机或笔记本远程唤醒主机并串流使用，全程以图形界面操作为主。
+实施时间：2026-12-13 至 2026-12-18。整理日期：2026-12-18。">
+  <meta property="og:locale" content="zh">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-12-18T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-18T00:00:00+00:00">
+    <meta property="article:tag" content="威联通">
+    <meta property="article:tag" content="NAS">
+    <meta property="article:tag" content="WoL">
+    <meta property="article:tag" content="EasyTier">
+    <meta property="article:tag" content="Moonlight">
+    <meta property="article:tag" content="远程串流">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="家庭主机远程唤醒与远程串流实战指南">
+  <meta name="twitter:description" content="场景：家中有一台台式游戏主机（局域网内用 Sunshine &#43; Moonlight 串流），一台 24 小时开机的威联通 NAS。目标是在外网用手机或笔记本远程唤醒主机并串流使用，全程以图形界面操作为主。
+实施时间：2026-12-13 至 2026-12-18。整理日期：2026-12-18。">
+<meta name="application-name" content="Buray&#39;s Blog">
+<meta name="apple-mobile-web-app-title" content="Buray&#39;s Blog"><meta name="theme-color" data-light="#f8f8f8" data-dark="#252627" content="#f8f8f8"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" type="text/html" href="https://buray.top/posts/wol-easytier-moonlight/" title="家庭主机远程唤醒与远程串流实战指南 - Buray&#39;s Blog" /><link rel="prev" type="text/html" href="https://buray.top/posts/arduino-program-reference/" title="Arduino编程语句参考" /><link rel="alternate" type="text/markdown" href="https://buray.top/posts/wol-easytier-moonlight/index.md" title="家庭主机远程唤醒与远程串流实战指南 - Buray's Blog"><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="/lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="/lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/lib/animate/animate.min.css"></noscript><script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "BlogPosting",
+    "headline": "家庭主机远程唤醒与远程串流实战指南",
+    "inLanguage": "zh",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https:\/\/buray.top\/posts\/wol-easytier-moonlight\/"
+    },"image": ["https:\/\/burayimg.heisenw.com\/blog\/img\/a6c9b1f7-6da1-4978-bedf-29b03325cace.webp"],"genre": "posts","keywords": "威联通, NAS, WoL, EasyTier, Moonlight, 远程串流","wordcount":  4618 ,
+    "url": "https:\/\/buray.top\/posts\/wol-easytier-moonlight\/","datePublished": "2026-12-18T00:00:00+00:00","dateModified": "2026-12-18T00:00:00+00:00","publisher": {
+      "@type": "Organization",
+      "name": ""},"author": {
+        "@type": "Person",
+        "name": "Buray"
+      },"description": ""
+  }
+  </script><script src="/js/head/color-scheme.min.js"></script></head>
+  <body data-header-desktop="sticky" data-header-mobile="auto"><div class="wrapper" data-page-style="normal"><header class="desktop animate__faster" id="header-desktop">
+  <div class="header-wrapper">
+    <div class="header-title">
+      <a href="/" title="Buray&#39;s Blog"><img class="logo" src='/favicon.ico' alt="Buray&#39;s Blog" height="32" width="32"><span class="header-title-text">Buray&#39;s Blog</span></a><span class="header-subtitle"></span></div>
+    <nav>
+      <ul class="menu"><li class="menu-item">
+              <a class="menu-link" href="/"><i class="fa-solid fa-house fa-fw fa-sm" aria-hidden="true"></i> 首页</a></li><li class="menu-item">
+              <a class="menu-link" href="/archives/"><i class="fa-solid fa-archive fa-fw fa-sm" aria-hidden="true"></i> 文档</a></li><li class="menu-item">
+              <a class="menu-link" href="/categories/"><i class="fa-solid fa-folder-tree fa-fw fa-sm" aria-hidden="true"></i> 分类</a></li><li class="menu-item">
+              <a class="menu-link" href="/tags/"><i class="fa-solid fa-tags fa-fw fa-sm" aria-hidden="true"></i> 标签</a></li><li class="menu-item">
+              <a class="menu-link" href="/posts/readme/"><i class="fa-solid fa-user fa-fw fa-sm" aria-hidden="true"></i> 关于</a></li><li class="menu-item delimiter"></li><li class="menu-item search" id="search-desktop">
+            <input type="text" placeholder="" id="search-input-desktop">
+            <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="">
+              <i class="fa-solid fa-search fa-fw" aria-hidden="true"></i>
+            </a>
+            <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="">
+              <i class="fa-solid fa-times-circle fa-fw" aria-hidden="true"></i>
+            </a>
+            <span class="search-button search-loading" id="search-loading-desktop">
+              <i class="fa-solid fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+            </span>
+          </li><li class="menu-item theme-switch" title="">
+          <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
+        </li></ul>
+    </nav>
+  </div>
+</header><header class="mobile animate__faster" id="header-mobile">
+  <div class="header-container">
+    <div class="header-wrapper">
+      <div class="header-title">
+        <a href="/" title="Buray&#39;s Blog"><img class="logo" src='/favicon.ico' alt="Buray&#39;s Blog" height="26" width="26"><span class="header-title-text">Buray&#39;s Blog</span></a><span class="header-subtitle"></span></div>
+      <div class="menu-toggle" id="menu-toggle-mobile">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <nav>
+      <ul class="menu" id="menu-mobile"><li class="search-wrapper">
+            <div class="search mobile" id="search-mobile">
+              <input type="text" placeholder="" id="search-input-mobile">
+              <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="">
+                <i class="fa-solid fa-search fa-fw" aria-hidden="true"></i>
+              </a>
+              <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="">
+                <i class="fa-solid fa-times-circle fa-fw" aria-hidden="true"></i>
+              </a>
+              <span class="search-button search-loading" id="search-loading-mobile">
+                <i class="fa-solid fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+              </span>
+            </div>
+            <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
+              
+            </a>
+          </li><li class="menu-item"><a class="menu-link" href="/"><i class="fa-solid fa-house fa-fw fa-sm" aria-hidden="true"></i> 首页</a></li><li class="menu-item"><a class="menu-link" href="/archives/"><i class="fa-solid fa-archive fa-fw fa-sm" aria-hidden="true"></i> 文档</a></li><li class="menu-item"><a class="menu-link" href="/categories/"><i class="fa-solid fa-folder-tree fa-fw fa-sm" aria-hidden="true"></i> 分类</a></li><li class="menu-item"><a class="menu-link" href="/tags/"><i class="fa-solid fa-tags fa-fw fa-sm" aria-hidden="true"></i> 标签</a></li><li class="menu-item"><a class="menu-link" href="/posts/readme/"><i class="fa-solid fa-user fa-fw fa-sm" aria-hidden="true"></i> 关于</a></li><li class="menu-item menu-system">
+          <span class="menu-system-item theme-switch" title=""><i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i></span></li>
+      </ul>
+    </nav>
+  </div>
+</header><div class="search-dropdown desktop">
+    <div id="search-dropdown-desktop"></div>
+  </div>
+  <div class="search-dropdown mobile">
+    <div id="search-dropdown-mobile"></div>
+  </div><nav aria-label="breadcrumb" class="breadcrumb-container">
+    <ol class="breadcrumb"><li class="breadcrumb-item" data-separator="/"><a href="/" title="Buray&#39;s Blog"></a></li><li class="breadcrumb-item" data-separator="/"><a href="/posts/" title="Posts">Posts</a></li><li class="breadcrumb-item active" data-separator="/" aria-current="page">家庭主机远程唤醒与远程串流实战指南</li>
+    </ol>
+  </nav><main class="container"><aside class="aside-collection animate__animated animate__fadeIn animate__faster" aria-label=""></aside>
+
+  <article class="page single">
+    <div class="header"><h1 class="single-title animate__animated animate__flipInX"><span>家庭主机远程唤醒与远程串流实战指南</span>
+      </h1></div><div class="post-meta">
+      <div class="post-meta-line"><span class="post-author"><a href="https://buray.top"target="_blank" rel="external nofollow noopener noreferrer author" class="author"><i class="fa-solid fa-user-circle" aria-hidden="true"></i>
+    Buray</a></span><span class="post-included-in">&nbsp;</span></div><div class="post-meta-line"><span title=""><i class="fa-solid fa-calendar-days fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-18">2026-12-18</time></span>&nbsp;<span title=""><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i></span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i></span>&nbsp;</div>
+    </div><div class="details toc" id="toc-static" data-kept="false">
+        <div class="details-summary toc-title">
+          <span></span>
+          <span><i class="details-icon fa-solid fa-angle-right" aria-hidden="true"></i></span>
+        </div>
+        <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#一方案总览">一、方案总览</a>
+      <ul>
+        <li><a href="#11-最终架构">1.1 最终架构</a></li>
+        <li><a href="#12-为什么需要-nas-常开">1.2 为什么需要 NAS 常开</a></li>
+      </ul>
+    </li>
+    <li><a href="#二部署步骤">二、部署步骤</a>
+      <ul>
+        <li><a href="#21-nas-端安装-upsnap图形化唤醒">2.1 NAS 端安装 UpSnap（图形化唤醒）</a></li>
+        <li><a href="#22-游戏主机侧-wol-设置">2.2 游戏主机侧 WoL 设置</a></li>
+        <li><a href="#23-easytier-异地组网">2.3 EasyTier 异地组网</a>
+          <ul>
+            <li><a href="#231-选型经过">2.3.1 选型经过</a></li>
+            <li><a href="#232-最终方案nas-自建入口节点">2.3.2 最终方案：NAS 自建入口节点</a></li>
+            <li><a href="#233-各端配置">2.3.3 各端配置</a></li>
+            <li><a href="#234-开机自启的验证">2.3.4 开机自启的验证</a></li>
+          </ul>
+        </li>
+        <li><a href="#24-qufirewall-安全加固">2.4 QuFirewall 安全加固</a>
+          <ul>
+            <li><a href="#241-端口暴露问题">2.4.1 端口暴露问题</a></li>
+            <li><a href="#242-加固规则">2.4.2 加固规则</a></li>
+            <li><a href="#243-规则保存易踩坑">2.4.3 规则保存（易踩坑）</a></li>
+          </ul>
+        </li>
+        <li><a href="#25-公网端口扫描验证">2.5 公网端口扫描验证</a>
+          <ul>
+            <li><a href="#251-两个方法学教训">2.5.1 两个方法学教训</a></li>
+            <li><a href="#252-最终结果">2.5.2 最终结果</a></li>
+          </ul>
+        </li>
+        <li><a href="#26-终端串流与快捷入口">2.6 终端串流与快捷入口</a></li>
+      </ul>
+    </li>
+    <li><a href="#三网络规划速查表">三、网络规划速查表</a></li>
+    <li><a href="#四经验总结与踩坑清单">四、经验总结与踩坑清单</a></li>
+    <li><a href="#五参考出处mla">五、参考出处（MLA）</a></li>
+  </ul>
+</nav></div>
+      </div><div class="content" id="content"><blockquote>
+<p>场景：家中有一台台式游戏主机（局域网内用 Sunshine + Moonlight 串流），一台 24 小时开机的威联通 NAS。目标是在外网用手机或笔记本<strong>远程唤醒主机</strong>并<strong>串流使用</strong>，全程以图形界面操作为主。<br>
+实施时间：2026-12-13 至 2026-12-18。整理日期：2026-12-18。</p>
+</blockquote>
+<hr>
+<h2 class="heading-element" id="一方案总览"><span>一、方案总览</span>
+  <a href="#%e4%b8%80%e6%96%b9%e6%a1%88%e6%80%bb%e8%a7%88" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h2><h3 class="heading-element" id="11-最终架构"><span>1.1 最终架构</span>
+  <a href="#11-%e6%9c%80%e7%bb%88%e6%9e%b6%e6%9e%84" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h3><p>整套方案分三层，各司其职：</p>
+<table>
+  <thead>
+      <tr>
+          <th>层</th>
+          <th>组件</th>
+          <th>角色</th>
+          <th>载体</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>唤醒层</td>
+          <td>UpSnap</td>
+          <td>图形化发送 WoL 魔术包</td>
+          <td>威联通 NAS（Docker，host 网络）</td>
+      </tr>
+      <tr>
+          <td>组网层</td>
+          <td>EasyTier</td>
+          <td>把手机、笔记本、主机、NAS 组成虚拟局域网</td>
+          <td>NAS 自建入口节点 + 各端客户端</td>
+      </tr>
+      <tr>
+          <td>串流层</td>
+          <td>Sunshine / Moonlight</td>
+          <td>主机推流、终端观看</td>
+          <td>游戏主机装 Sunshine，终端装 Moonlight</td>
+      </tr>
+  </tbody>
+</table>
+<p>远程操作流程：外网终端连入 EasyTier → 浏览器打开 UpSnap 唤醒主机 → 主机开机后自动连入 EasyTier → Moonlight 通过虚拟 IP 串流。</p>
+<h3 class="heading-element" id="12-为什么需要-nas-常开"><span>1.2 为什么需要 NAS 常开</span>
+  <a href="#12-%e4%b8%ba%e4%bb%80%e4%b9%88%e9%9c%80%e8%a6%81-nas-%e5%b8%b8%e5%bc%80" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h3><p>网络唤醒（WoL）依赖<strong>二层广播的魔术包</strong>，目标主机关机时网卡只认得同一个局域网里的广播帧。三层 VPN 无法转发二层广播，所以必须有一台局域网内常开的设备代为发送——这里由 24 小时开机的 NAS 承担。</p>
+<p>出处：WoL 魔术包为以太网广播帧的技术说明见 Wake-on-LAN 概述（Wikipedia, &ldquo;Wake-on-LAN,&rdquo; <em>Wikipedia</em>, en.wikipedia.org/wiki/Wake-on-LAN，访问于 2026-12-13）。</p>
+<hr>
+<h2 class="heading-element" id="二部署步骤"><span>二、部署步骤</span>
+  <a href="#%e4%ba%8c%e9%83%a8%e7%bd%b2%e6%ad%a5%e9%aa%a4" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h2><h3 class="heading-element" id="21-nas-端安装-upsnap图形化唤醒"><span>2.1 NAS 端安装 UpSnap（图形化唤醒）</span>
+  <a href="#21-nas-%e7%ab%af%e5%ae%89%e8%a3%85-upsnap%e5%9b%be%e5%bd%a2%e5%8c%96%e5%94%a4%e9%86%92" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h3><p>安装方式：威联通 Container Station 中用 Docker Compose YAML。镜像用 GHCR 源，因为本机拉取 Docker Hub 的 <code>registry-1.docker.io</code> 超时。</p>
+<p>最终配置（文件 <code>upsnap-ghcr.yaml</code>）：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">services</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">upsnap</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">ghcr.io/seriousm4x/upsnap:latest</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l">upsnap</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l">unless-stopped</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">network_mode</span><span class="p">:</span><span class="w"> </span><span class="l">host</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">environment</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">TZ=Asia/Shanghai</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">/share/Container/upsnap:/app/pb_data</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>关键点：</p>
+<ol>
+<li><strong>必须用 <code>network_mode: host</code></strong>。UpSnap 要往局域网发二层广播，桥接网络发不出去。</li>
+<li><strong>首次管理员从容器日志创建</strong>。UpSnap 5.4.0 起，首个超级管理员不再走初始化表单，而是从容器日志里取一条一次性链接创建。日志里的 <code>http://0.0.0.0:8090/...</code> 要把 <code>0.0.0.0</code> 换成 NAS 内网 IP 再访问。</li>
+<li><strong>不要进 PocketBase 后台</strong>。管理后台路径是 <code>/_/</code>，那是 PocketBase 管理界面，创建管理员和日常操作都在 UpSnap 根路径 <code>http://NAS内网IP:8090/</code>。</li>
+<li><strong>中文界面</strong>：UpSnap 主界面右上角头像 → Edit account → Language 选 Chinese (China)。</li>
+<li><strong>添加主机</strong>：填入主机的 MAC 地址与局域网 IP，保存后即可点按钮唤醒；先在内网测试成功再做远程。</li>
+</ol>
+<p>远程关机的补充说明：UpSnap 官方远程关机需在设备配置里填 shutdown command（如 Windows 的 <code>net rpc shutdown</code>），本项目未使用，主机端也没配。</p>
+<h3 class="heading-element" id="22-游戏主机侧-wol-设置"><span>2.2 游戏主机侧 WoL 设置</span>
+  <a href="#22-%e6%b8%b8%e6%88%8f%e4%b8%bb%e6%9c%ba%e4%be%a7-wol-%e8%ae%be%e7%bd%ae" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h3><ul>
+<li>BIOS：开启 PCI-E 设备唤醒（ Wake on LAN / PCI-E Wake ），关闭 ErP（节能模式，会断电断网导致唤不醒）。</li>
+<li>Windows：设备管理器 → 网卡属性 → 电源管理 → 勾选“允许此设备唤醒计算机”；电源选项里关闭快速启动（本项目所用系统无此选项，判定不影响）。</li>
+</ul>
+<h3 class="heading-element" id="23-easytier-异地组网"><span>2.3 EasyTier 异地组网</span>
+  <a href="#23-easytier-%e5%bc%82%e5%9c%b0%e7%bb%84%e7%bd%91" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h3><h4 class="heading-element" id="231-选型经过"><span>2.3.1 选型经过</span>
+  <a href="#231-%e9%80%89%e5%9e%8b%e7%bb%8f%e8%bf%87" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h4><p>最初建议 Tailscale，但用户因国外账号与海外中继访问麻烦而放弃，改用国产开源 EasyTier（LGPL-3.0，无需注册账号）。实测发现官方公共节点已大面积失效：</p>
+<ul>
+<li><code>public.easytier.cn</code> 域名 NXDomain（官方已停服）</li>
+<li><code>8.148.29.206</code> 连接超时</li>
+<li>社区节点 <code>et.gbc.moe</code> 等在 NAS 侧报 <code>HostUnreachable</code></li>
+</ul>
+<p>结论：不要依赖公共节点。</p>
+<h4 class="heading-element" id="232-最终方案nas-自建入口节点"><span>2.3.2 最终方案：NAS 自建入口节点</span>
+  <a href="#232-%e6%9c%80%e7%bb%88%e6%96%b9%e6%a1%88nas-%e8%87%aa%e5%bb%ba%e5%85%a5%e5%8f%a3%e8%8a%82%e7%82%b9" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h4><p>用户有公网 IPv6 + DDNS（<code>home.example.com</code>），让 NAS 自己当入口节点，其余所有设备都指向这个入口。这样不依赖任何第三方节点。</p>
+<p>NAS 端最终配置（文件 <code>easytier-qnap.yaml</code>，凭证已脱敏为占位符）：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">services</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">easytier</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">ghcr.io/easytier/easytier:latest</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">hostname</span><span class="p">:</span><span class="w"> </span><span class="l">easytier-nas</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l">easytier</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l">unless-stopped</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">network_mode</span><span class="p">:</span><span class="w"> </span><span class="l">host</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">cap_add</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">NET_ADMIN</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">NET_RAW</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">environment</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">TZ=Asia/Shanghai</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">devices</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">/dev/net/tun:/dev/net/tun</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">/etc/machine-id:/etc/machine-id:ro</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p">&gt;</span><span class="sd">
+</span></span></span><span class="line"><span class="cl"><span class="sd">      -i 10.144.144.10
+</span></span></span><span class="line"><span class="cl"><span class="sd">      --hostname easytier-nas
+</span></span></span><span class="line"><span class="cl"><span class="sd">      --network-name &lt;你的网络名&gt;
+</span></span></span><span class="line"><span class="cl"><span class="sd">      --network-secret &lt;你的网络密码&gt;</span></span></span></code></pre></td></tr></table>
+</div>
+</div><ul>
+<li><strong>无 <code>-p</code> 参数</strong>：NAS 作为入口节点，不再指向任何公共节点。</li>
+<li>监听端口：TCP/UDP 11010（主），另有 wg/ws 11011、quic/wss 11012、faketcp 11013；有网络名+密码鉴权。11011/11012 属于默认全协议监听的额外暴露面，如需收紧可在 command 里加 <code>--listeners</code> 限定，本项目未改动。</li>
+<li>网络名与密码在 NAS、手机、笔记本、主机四端必须一致；密码不在本文档记录，以各端实际填写为准。</li>
+</ul>
+<h4 class="heading-element" id="233-各端配置"><span>2.3.3 各端配置</span>
+  <a href="#233-%e5%90%84%e7%ab%af%e9%85%8d%e7%bd%ae" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h4><p>统一参数（除虚拟 IP 外四端相同）：</p>
+<table>
+  <thead>
+      <tr>
+          <th>字段</th>
+          <th>值</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>网络名</td>
+          <td>与 NAS 一致</td>
+      </tr>
+      <tr>
+          <td>网络密码</td>
+          <td>与 NAS 一致</td>
+      </tr>
+      <tr>
+          <td>节点/服务器地址</td>
+          <td><code>tcp://home.example.com:11010</code>、<code>udp://home.example.com:11010</code></td>
+      </tr>
+  </tbody>
+</table>
+<p>虚拟 IP 分配（不可重复）：</p>
+<table>
+  <thead>
+      <tr>
+          <th>设备</th>
+          <th>虚拟 IP</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>NAS</td>
+          <td>10.144.144.10</td>
+      </tr>
+      <tr>
+          <td>手机（荣耀 Magic4）</td>
+          <td>10.144.144.11</td>
+      </tr>
+      <tr>
+          <td>笔记本</td>
+          <td>10.144.144.12</td>
+      </tr>
+      <tr>
+          <td>游戏主机</td>
+          <td>10.144.144.13</td>
+      </tr>
+  </tbody>
+</table>
+<ul>
+<li><strong>手机端</strong>：荣耀 Magic4（arm64）装官方 <code>app-arm64-release.apk</code>，节点填上面两条地址，虚拟 IP 填 <code>.11</code>。</li>
+<li><strong>电脑端</strong>：Win10 装官方 GUI（v2.6.4），表单填网络名、密码、两条节点地址、虚拟 IP，点“运行网络”。</li>
+<li><strong>游戏主机开机自启</strong>：官方 GUI v2.6.4 没有内置开机自启开关（见踩坑清单），最终用官方 <code>install.cmd</code> 脚本把 EasyTier 装成 <strong>Windows 系统服务</strong>，实现后台运行、开机自动入网、无需登录。安装后在 PowerShell 里选 CLI 模式，参数填：</li>
+</ul>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">-i 10.144.144.13 --network-name &lt;你的网络名&gt; --network-secret &lt;你的网络密码&gt; -p tcp://home.example.com:11010 -p udp://home.example.com:11010</span></span></code></pre></td></tr></table>
+</div>
+</div><p>出处（Windows 服务安装）：EasyTier, &ldquo;安装为 Windows 服务,&rdquo; <em>EasyTier 官方文档</em>, easytier.cn/guide/network/install-as-a-windows-service.html（访问于 2026-12-13）。</p>
+<h4 class="heading-element" id="234-开机自启的验证"><span>2.3.4 开机自启的验证</span>
+  <a href="#234-%e5%bc%80%e6%9c%ba%e8%87%aa%e5%90%af%e7%9a%84%e9%aa%8c%e8%af%81" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h4><p>装成系统服务后分两步验证，两步均已通过，开机自启闭环：</p>
+<ol>
+<li><strong>服务接管验证（已完成）</strong>：退出 GUI 后，在笔记本或手机的节点列表确认 <code>10.144.144.13</code>（游戏主机）在线。实测在线，p2p 直连、延迟约 6ms、丢包 0%，说明后台服务已接管，GUI 那条可以彻底退出。</li>
+<li><strong>重启回连验证（已完成）</strong>：重启游戏主机后不登录 Windows，待完全启动，经用户确认 <code>.13</code> 在节点列表中自动重新出现，说明开机后无需人工干预即可入网。</li>
+</ol>
+<p>结论：游戏主机的 EasyTier 已实现后台运行、开机自动入网，开机自启需求完成。</p>
+<h3 class="heading-element" id="24-qufirewall-安全加固"><span>2.4 QuFirewall 安全加固</span>
+  <a href="#24-qufirewall-%e5%ae%89%e5%85%a8%e5%8a%a0%e5%9b%ba" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h3><h4 class="heading-element" id="241-端口暴露问题"><span>2.4.1 端口暴露问题</span>
+  <a href="#241-%e7%ab%af%e5%8f%a3%e6%9a%b4%e9%9c%b2%e9%97%ae%e9%a2%98" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h4><p>初次从真正外网扫描（扫描源与 NAS 分属不同 IPv6 <code>/64</code> 前缀），发现 <code>111/139/445/2049/8090/11010/11011/11012</code> 全部 OPEN。其中 445/139/111/2049 是文件服务端口（勒索软件常见入口），8090 是 UpSnap 管理页，都不应暴露公网。</p>
+<h4 class="heading-element" id="242-加固规则"><span>2.4.2 加固规则</span>
+  <a href="#242-%e5%8a%a0%e5%9b%ba%e8%a7%84%e5%88%99" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h4><p>在 QuFirewall 的 IPv6 规则加：</p>
+<ul>
+<li>允许：<code>11010</code> TCP + UDP（来源任意，置于拒绝规则之上）</li>
+<li>拒绝：<code>111</code>、<code>445</code>、<code>139</code>、<code>2049</code>（TCP + UDP）、<code>8090</code> TCP（来源任意）</li>
+<li>虚拟网访问：IPv4 规则允许来源 <code>10.144.144.0/24</code> 访问 TCP 8090（供手机经虚拟 IP 打开 UpSnap）</li>
+</ul>
+<p>规则顺序：从上到下匹配，放行规则必须排在“拒绝所有”之前。</p>
+<h4 class="heading-element" id="243-规则保存易踩坑"><span>2.4.3 规则保存（易踩坑）</span>
+  <a href="#243-%e8%a7%84%e5%88%99%e4%bf%9d%e5%ad%98%e6%98%93%e8%b8%a9%e5%9d%91" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h4><p>QuFirewall 没有“保存”按钮。要让规则生效需两级确认：规则窗口点“应用” → 配置文件窗口点“应用” → 弹窗点“是”。窗口底部按钮被遮挡时，用 <code>Ctrl + 0</code> 恢复浏览器缩放、最大化窗口或 <code>F11</code> 全屏即可看到。</p>
+<h3 class="heading-element" id="25-公网端口扫描验证"><span>2.5 公网端口扫描验证</span>
+  <a href="#25-%e5%85%ac%e7%bd%91%e7%ab%af%e5%8f%a3%e6%89%ab%e6%8f%8f%e9%aa%8c%e8%af%81" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h3><h4 class="heading-element" id="251-两个方法学教训"><span>2.5.1 两个方法学教训</span>
+  <a href="#251-%e4%b8%a4%e4%b8%aa%e6%96%b9%e6%b3%95%e5%ad%a6%e6%95%99%e8%ae%ad" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h4><ol>
+<li><strong>先确认扫描源与目标的 IPv6 前缀不同</strong>。若两者同属一个 <code>/64</code>，流量可能根本没出局域网，扫描结果无效。本项目曾据此误判“裸奔”，后更正。</li>
+<li><strong>PowerShell 扫描 IPv6 要用对方法</strong>。<code>TcpClient.ConnectAsync(&quot;ipv6字符串&quot;, port)</code> 字符串重载和 <code>[IPAddress]::Parse + ConnectAsync</code> 都会把所有端口误判为 closed；可靠做法是 <code>Socket(InterNetworkV6) + BeginConnect</code>，或直接用 <code>Test-NetConnection</code>。本项目靠交叉验证才发现“全 closed”是假象。</li>
+</ol>
+<h4 class="heading-element" id="252-最终结果"><span>2.5.2 最终结果</span>
+  <a href="#252-%e6%9c%80%e7%bb%88%e7%bb%93%e6%9e%9c" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h4><p>加固后从真正公网复扫：仅 <code>11010/11011/11012</code>（EasyTier）OPEN，其余全部 closed，包括 <code>111/139/445/2049/8090</code>。高危文件服务端口与 UpSnap 管理页的公网暴露已消除。</p>
+<h3 class="heading-element" id="26-终端串流与快捷入口"><span>2.6 终端串流与快捷入口</span>
+  <a href="#26-%e7%bb%88%e7%ab%af%e4%b8%b2%e6%b5%81%e4%b8%8e%e5%bf%ab%e6%8d%b7%e5%85%a5%e5%8f%a3" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h3><ul>
+<li><strong>Moonlight 手机版</strong>：荣耀 Magic4 装官方 Android 版（当前 v12.2，<code>app-nonRoot-release.apk</code>，未 root 用这个）。打开后右上角“+”手动输入游戏主机虚拟 IP <code>10.144.144.13</code> 添加主机。<br>
+出处：Moonlight, &ldquo;Releases · moonlight-stream/moonlight-android,&rdquo; <em>GitHub</em>, github.com/moonlight-stream/moonlight-android/releases（访问于 2026-12-13）。</li>
+<li><strong>UpSnap 桌面快捷方式</strong>：UpSnap 是网页，不能当 App 安装，但可在手机浏览器里“添加到主屏幕”。Chrome 为右上角三点 → 添加到主屏幕；荣耀自带浏览器在菜单里找“添加到桌面”。前提：点图标前 EasyTier 必须先连上，因为快捷方式指向虚拟 IP <code>10.144.144.10</code>。</li>
+</ul>
+<hr>
+<h2 class="heading-element" id="三网络规划速查表"><span>三、网络规划速查表</span>
+  <a href="#%e4%b8%89%e7%bd%91%e7%bb%9c%e8%a7%84%e5%88%92%e9%80%9f%e6%9f%a5%e8%a1%a8" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h2><table>
+  <thead>
+      <tr>
+          <th>项目</th>
+          <th>值</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>DDNS 域名</td>
+          <td><code>home.example.com</code>（仅 AAAA 记录 → 公网 IPv6）</td>
+      </tr>
+      <tr>
+          <td>入口节点</td>
+          <td><code>tcp://home.example.com:11010</code>、<code>udp://home.example.com:11010</code></td>
+      </tr>
+      <tr>
+          <td>虚拟网段</td>
+          <td>10.144.144.0/24</td>
+      </tr>
+      <tr>
+          <td>NAS / 手机 / 笔记本 / 主机</td>
+          <td>.10 / .11 / .12 / .13</td>
+      </tr>
+      <tr>
+          <td>需公网放行的端口</td>
+          <td>11010 TCP+UDP（EasyTier）</td>
+      </tr>
+      <tr>
+          <td>需公网封堵的端口</td>
+          <td>111、139、445、2049、8090</td>
+      </tr>
+      <tr>
+          <td>UpSnap 内网地址</td>
+          <td><code>http://10.144.144.10:8090/</code>（走虚拟网）</td>
+      </tr>
+      <tr>
+          <td>Moonlight 主机地址</td>
+          <td><code>10.144.144.13</code></td>
+      </tr>
+  </tbody>
+</table>
+<hr>
+<h2 class="heading-element" id="四经验总结与踩坑清单"><span>四、经验总结与踩坑清单</span>
+  <a href="#%e5%9b%9b%e7%bb%8f%e9%aa%8c%e6%80%bb%e7%bb%93%e4%b8%8e%e8%b8%a9%e5%9d%91%e6%b8%85%e5%8d%95" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h2><table>
+  <thead>
+      <tr>
+          <th>问题</th>
+          <th>根因</th>
+          <th>解决 / 结论</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Docker 拉镜像超时</td>
+          <td>Docker Hub 在本网络不可达</td>
+          <td>改用 <code>ghcr.io</code> 镜像源</td>
+      </tr>
+      <tr>
+          <td>UpSnap 初始化页异常</td>
+          <td>新版首个管理员改从日志一次性链接创建</td>
+          <td>日志链接里的 <code>0.0.0.0</code> 换成 NAS 内网 IP</td>
+      </tr>
+      <tr>
+          <td>进到 PocketBase 后台</td>
+          <td>误入 <code>/_/</code> 路径</td>
+          <td>回到 UpSnap 根路径 <code>http://NAS_IP:8090/</code></td>
+      </tr>
+      <tr>
+          <td>公共节点连不上</td>
+          <td>官方与社区节点大面积失效</td>
+          <td>放弃公共节点，用 NAS + 公网 IPv6 + DDNS 自建入口</td>
+      </tr>
+      <tr>
+          <td>公网扫描“全 OPEN”假象</td>
+          <td>扫描源与目标同 <code>/64</code>，流量没出局域网</td>
+          <td>换不同前缀的外网出口重扫</td>
+      </tr>
+      <tr>
+          <td>公网扫描“全 closed”假象</td>
+          <td>PowerShell IPv6 扫描方法用错</td>
+          <td>改用 <code>Socket+BeginConnect</code> 或 <code>Test-NetConnection</code></td>
+      </tr>
+      <tr>
+          <td>手机连不上 EasyTier</td>
+          <td>QuFirewall 无 11010 UDP 放行规则</td>
+          <td>加 TCP+UDP 11010 允许，置于拒绝规则之上</td>
+      </tr>
+      <tr>
+          <td>规则配了不生效</td>
+          <td>没有“保存”按钮，只改了规则没两级“应用”</td>
+          <td>规则窗口“应用”+ 配置文件窗口“应用”+ 弹窗“是”</td>
+      </tr>
+      <tr>
+          <td>虚拟 IP 8090 打不开</td>
+          <td>指向物理 IPv6 的规则对 tun0 虚拟网卡 IPv4 入站不生效</td>
+          <td>IPv4 规则放行来源 <code>10.144.144.0/24</code> 的 TCP 8090</td>
+      </tr>
+      <tr>
+          <td>官方 GUI 找不到开机自启</td>
+          <td>v2.6.4 无此开关，第三方教程讲的是别的客户端</td>
+          <td>用官方 <code>install.cmd</code> 装 Windows 服务</td>
+      </tr>
+      <tr>
+          <td>手机浏览器找不到“添加到桌面”</td>
+          <td>不同浏览器菜单位置不同</td>
+          <td>Chrome 用“添加到主屏幕”；荣耀浏览器在菜单找“添加到桌面”</td>
+      </tr>
+  </tbody>
+</table>
+<p><strong>可复用的三条原则</strong>：</p>
+<ol>
+<li>内网服务一律不要直接暴露公网；需要外网访问时，优先用组网工具进虚拟网，再按虚拟 IP 访问。</li>
+<li>判断“公网可达”前，先确认扫描源与目标不在同一 IPv6 前缀，并选对扫描方法，否则结论不可信。</li>
+<li>图形界面能解决的优先图形界面；但无人值守的开机自启场景，Windows 服务比 GUI 开关更可靠。</li>
+</ol>
+<hr>
+<h2 class="heading-element" id="五参考出处mla"><span>五、参考出处（MLA）</span>
+  <a href="#%e4%ba%94%e5%8f%82%e8%80%83%e5%87%ba%e5%a4%84mla" class="heading-mark">
+    <svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+  </a>
+</h2><ul>
+<li>EasyTier. &ldquo;下载.&rdquo; <em>EasyTier 官方文档</em>, easytier.cn/guide/download.html（访问于 2026-12-13）。</li>
+<li>EasyTier. &ldquo;安装为 Windows 服务.&rdquo; <em>EasyTier 官方文档</em>, easytier.cn/guide/network/install-as-a-windows-service.html（访问于 2026-12-13）。</li>
+<li>EasyTier. &ldquo;EasyTier 管理器.&rdquo; <em>EasyTier 官方文档</em>, easytier.cn/guide/gui/easytier-manager.html（访问于 2026-12-13）。</li>
+<li>Moonlight. &ldquo;Releases · moonlight-stream/moonlight-android.&rdquo; <em>GitHub</em>, github.com/moonlight-stream/moonlight-android/releases（访问于 2026-12-13）。</li>
+<li>&ldquo;Easytier GUI Windows 无法设置开机启动，没有选项设置打开程序自动运行网络.&rdquo; <em>GitHub Issue #746</em>, github.com/EasyTier/EasyTier/issues/746, 2025。</li>
+<li>小铁. &ldquo;EasyTier 内网穿透、远程访问详细配置教程.&rdquo; <em>小铁的博客</em>, <a href="https://www.xiaotiewinner.com/2026/easytier-deployment-tutorial.html"target="_blank" rel="external nofollow noopener noreferrer">www.xiaotiewinner.com/2026/easytier-deployment-tutorial.html</a>（访问于 2026-12-13）。</li>
+<li>Wikipedia. &ldquo;Wake-on-LAN.&rdquo; <em>Wikipedia</em>, en.wikipedia.org/wiki/Wake-on-LAN（访问于 2026-12-13）。</li>
+</ul>
+</div><div class="post-footer" id="post-footer">
+  <div class="post-info">
+    <div class="post-info-line">
+      <div class="post-info-mod">
+        <span title="">&nbsp;</span>
+      </div><div class="post-info-license">
+            <span><a rel="license external nofollow noopener noreferrer" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a></span>
+          </div></div><div class="post-info-line">
+        <div class="post-info-md"><span><a href="/posts/wol-easytier-moonlight/index.md" class="link-to-markdown"></a></span></div>
+        <div class="post-info-share">
+          <span><a href="javascript:void(0);" title=" X" data-sharer="twitter" data-url="https://buray.top/posts/wol-easytier-moonlight/" data-title="家庭主机远程唤醒与远程串流实战指南" data-hashtags="威联通,NAS,WoL,EasyTier,Moonlight,远程串流"><i class="fa-brands fa-x-twitter fa-fw" aria-hidden="true"></i></a>
+  <a href="javascript:void(0);" title=" Facebook" data-sharer="facebook" data-url="https://buray.top/posts/wol-easytier-moonlight/" data-hashtag="威联通"><i class="fa-brands fa-facebook-square fa-fw" aria-hidden="true"></i></a>
+  <a href="javascript:void(0);" title=" 微博" data-sharer="weibo" data-url="https://buray.top/posts/wol-easytier-moonlight/" data-title="家庭主机远程唤醒与远程串流实战指南"><i class="fa-brands fa-weibo fa-fw" aria-hidden="true"></i></a>
+  </span>
+        </div>
+      </div></div>
+
+  <div class="post-info-more">
+    <section class="post-tags"><i class="fa-solid fa-tags fa-fw me-1" aria-hidden="true"></i><a href="/tags/%E5%A8%81%E8%81%94%E9%80%9A/" class="post-tag" title=" - 威联通">威联通</a><a href="/tags/nas/" class="post-tag" title=" - NAS">NAS</a><a href="/tags/wol/" class="post-tag" title=" - WoL">WoL</a><a href="/tags/easytier/" class="post-tag" title=" - EasyTier">EasyTier</a><a href="/tags/moonlight/" class="post-tag" title=" - Moonlight">Moonlight</a><a href="/tags/%E8%BF%9C%E7%A8%8B%E4%B8%B2%E6%B5%81/" class="post-tag" title=" - 远程串流">远程串流</a></section>
+    <section>
+      <span><a href="javascript:void(0);" onclick="window.history.back();"></a></span>&nbsp;|&nbsp;<span><a href="/"></a></span>
+    </section>
+  </div><div class="post-nav"><a href="/posts/arduino-program-reference/" class="post-nav-item" rel="prev" title="Arduino编程语句参考"><i class="fa-solid fa-angle-left fa-fw" aria-hidden="true"></i>Arduino编程语句参考</a></div>
+</div>
+</article>
+
+  <aside class="toc" id="toc-auto" aria-label=""><h2 class="toc-title">&nbsp;<i class="toc-icon fa-solid fa-angle-down fa-fw" aria-hidden="true"></i></h2>
+      <div class="toc-content" id="toc-content-auto"></div></aside></main><footer class="footer">
+    <div class="footer-container"><div class="footer-line copyright" itemscope itemtype="http://schema.org/CreativeWork"><i class="fa-regular fa-copyright fa-fw" aria-hidden="true"></i>
+            <span itemprop="copyrightYear">2022 - 2026</span><span class="author" itemprop="copyrightHolder">
+              <a href="https://buray.top"target="_blank" rel="external nofollow noopener noreferrer">Buray</a></span></div></div>
+  </footer></div><div class="widgets"><div class="fixed-buttons animate__faster d-none"><div class="fixed-button back-to-top" role="button" aria-label=""><i class="fa-solid fa-arrow-up fa-fw" aria-hidden="true"></i><span class="variant-numeric d-none">0%</span>
+        </div></div><div id="mask"></div><noscript>
+    <div class="noscript-warning"></div>
+  </noscript>
+</div><link rel="preload" href="/lib/katex/katex.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/lib/katex/katex.min.css"></noscript><link rel="stylesheet" href="/lib/cookieconsent/cookieconsent.min.css"><script src="/lib/autocomplete/autocomplete.min.js" defer></script><script src="/lib/fuse/fuse.min.js" defer></script><script src="/lib/sharer/sharer.min.js" async defer></script><script src="/lib/katex/katex.min.js" defer></script><script src="/lib/katex/auto-render.min.js" defer></script><script src="/lib/katex/copy-tex.min.js" defer></script><script src="/lib/katex/mhchem.min.js" defer></script><script src="/lib/cookieconsent/cookieconsent.min.js" defer></script><script src="/lib/pangu/pangu.min.js" defer></script><script src="/js/flyfish.js" defer></script><script>window.config={"code":{"copyTitle":"","editLockTitle":"","editUnLockTitle":"","editable":true,"maxShownLines":10},"comment":{"enable":false},"cookieconsent":{"content":{"dismiss":"","link":"","message":""},"enable":true,"palette":{"button":{"background":"#f0f0f0"},"popup":{"background":"#1aa3ff"}},"theme":"edgeless"},"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":true,"left":"\\begin{equation}","right":"\\end{equation}"},{"display":true,"left":"\\begin{equation*}","right":"\\end{equation*}"},{"display":true,"left":"\\begin{align}","right":"\\end{align}"},{"display":true,"left":"\\begin{align*}","right":"\\end{align*}"},{"display":true,"left":"\\begin{alignat}","right":"\\end{alignat}"},{"display":true,"left":"\\begin{alignat*}","right":"\\end{alignat*}"},{"display":true,"left":"\\begin{gather}","right":"\\end{gather}"},{"display":true,"left":"\\begin{CD}","right":"\\end{CD}"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"}],"strict":false},"pangu":{"enable":true,"selector":"article"},"search":{"distance":100,"findAllMatches":false,"fuseIndexURL":"/search.json","highlightTag":"em","ignoreFieldNorm":false,"ignoreLocation":false,"isCaseSensitive":false,"location":0,"maxResultLength":10,"minMatchCharLength":2,"noResultsFound":"","snippetLength":30,"threshold":0.3,"type":"fuse","useExtendedSearch":false},"version":"v0.3.20"};</script><script src="/js/theme.min.js" defer></script></body>
+</html>

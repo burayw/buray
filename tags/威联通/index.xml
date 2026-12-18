@@ -8,8 +8,16 @@
     <language>zh</language>
     <managingEditor>buray@qq.com (Buray)</managingEditor>
     <webMaster>buray@qq.com (Buray)</webMaster>
-    <lastBuildDate>Mon, 15 Dec 2025 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://buray.top/tags/%E5%A8%81%E8%81%94%E9%80%9A/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>家庭主机远程唤醒与远程串流实战指南</title>
+      <link>https://buray.top/posts/wol-easytier-moonlight/</link>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate><author>buray@qq.com (Buray)</author>
+      <guid>https://buray.top/posts/wol-easytier-moonlight/</guid>
+      <category domain="https://buray.top/categories/%E7%AC%94%E8%AE%B0/">笔记</category>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;场景：家中有一台台式游戏主机（局域网内用 Sunshine + Moonlight 串流），一台 24 小时开机的威联通 NAS。目标是在外网用手机或笔记本&lt;strong&gt;远程唤醒主机&lt;/strong&gt;并&lt;strong&gt;串流使用&lt;/strong&gt;，全程以图形界面操作为主。&lt;br&gt;&#xA;实施时间：2026-12-13 至 2026-12-18。整理日期：2026-12-18。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>威联通NAS虚拟机安装飞牛系统</title>
       <link>https://buray.top/posts/qnap-fnos/</link>
