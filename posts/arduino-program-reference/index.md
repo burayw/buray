@@ -466,6 +466,6 @@ Serial.available();  // 获取接收缓冲区可用字节数量
 
 ---
 
-> 作者: [Buray](http://www.buray.top)  
-> URL: http://www.buray.top/posts/arduino-program-reference/  
+> : [Buray](https://buray.top)  
+> URL: https://buray.top/posts/arduino-program-reference/  
 

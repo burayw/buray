@@ -70,7 +70,7 @@
     - 可以进行Markdown预览
     - 点击插件旁边的小齿轮，设置显示模式为light可以变换右侧预览窗口的颜色
 
-- 新建`demo.md` 学习和测试 `markdown 语法`
+- 新建`demo.md` 学习和测试 `Markdown 语法`
   
   - [markdown常用语法](https://zhuanlan.zhihu.com/p/108984311)
 
@@ -90,7 +90,7 @@
     
     ### 部署docsify
 
-- 打开[docsify官方GitHub](https://github.com/docsifyjs/docsify),下拉找到`Documentation`点击进入官方网站。
+- 打开[docsify 官方 GitHub](https://github.com/docsifyjs/docsify),下拉找到`Documentation`点击进入官方网站。
   
   - 或者可以直接进入其官网[https://docsify.js.org/](https://docsify.js.org/)
   - Translations 切换中文
@@ -172,7 +172,7 @@
       
       - 备选方案（来源知乎：[jsdelivr的cdn挂了，很多依赖GitHub的网站打不开了，解决方法来了](https://zhuanlan.zhihu.com/p/517909552?utm_source=wechat_session&utm_medium=social&utm_oi=606048952009887744&utm_campaign=shareopn)）
         
-        - 很多GitHub文件的cdn也用的jsdelivr，将http://cdn.jsdelivr.net替换为http://fastly.jsdelivr.net 就行了。
+        - 很多 GitHub 文件的cdn也用的jsdelivr，将http://cdn.jsdelivr.net替换为http://fastly.jsdelivr.net 就行了。
         
         - 如果这个也挂了,打开[https://ipaddress.com/website/raw.githubusercontent.com](https://ipaddress.com/website/raw.githubusercontent.com)将ip地址复制到host文件`C:\Windows\System32\drivers\etc\hosts`即可。
           
@@ -180,7 +180,7 @@
 
 - index.html设置
   
-  - `window.$docsify`修改，可以在右上角显示GitHub logo并可附带链接。
+  - `window.$docsify`修改，可以在右上角显示 GitHub logo并可附带链接。
     
     - ![](/img/githuplogo.png)
     
@@ -603,6 +603,6 @@
 
 ---
 
-> 作者: [Buray](http://www.buray.top)  
-> URL: http://www.buray.top/posts/docsify-notes/  
+> : [Buray](https://buray.top)  
+> URL: https://buray.top/posts/docsify-notes/  
 

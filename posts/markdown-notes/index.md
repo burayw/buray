@@ -123,9 +123,9 @@
 
 - 显示效果：
   
-  - [链接的文字](https://www.buray.top)  
+  - [链接的文字](https://buray.top)  
   
-  - <https://www.buray.top>
+  - <https://buray.top>
     
     ### 高级链接
 
@@ -133,9 +133,9 @@
   
   ```
   这个链接用1作为网址变量[链接的文字][1]
-  这个链接用markdown作为网址变量[Markdown语法][markdown]
+  这个链接用 Markdown 作为网址变量[Markdown语法][markdown]
   这里需要空行
-  【1】: https://www.buray.top
+  【1】: https://buray.top
   【markdown】: /docsify/markdown.md
   ★为了显示方便，我把[]替换成了【】
   ```
@@ -143,10 +143,10 @@
 - 显示效果：
   
   - 这个链接用1作为网址变量[链接的文字][1]
-  - 这个链接用markdown作为网址变量[Markdown语法][markdown]
+  - 这个链接用 Markdown 作为网址变量[Markdown语法][markdown]
 
-[1]: https://www.buray.top
-[markdown]: https://www.buray.top/docsify/markdown
+[1]: https://buray.top
+[markdown]: https://buray.top/docsify/markdown
 
 ## 图片
 
@@ -194,6 +194,6 @@
 
 ---
 
-> 作者: [Buray](http://www.buray.top)  
-> URL: http://www.buray.top/posts/markdown-notes/  
+> : [Buray](https://buray.top)  
+> URL: https://buray.top/posts/markdown-notes/  
 

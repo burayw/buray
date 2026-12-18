@@ -26,7 +26,7 @@
 
  所以边学边做，断断续续的，也没什么头绪  
 
- 最近小王让我帮他搭个博客，偶然邂逅了HUGO，惊为天人  
+ 最近小王让我帮他搭个博客，偶然邂逅了Hugo，惊为天人  
 
  这是什么神仙技法，太好用了吧  
 
@@ -51,6 +51,6 @@
 
 ---
 
-> 作者: [Buray](http://www.buray.top)  
-> URL: http://www.buray.top/posts/readme/  
+> : [Buray](https://buray.top)  
+> URL: https://buray.top/posts/readme/  
 

@@ -18,7 +18,7 @@
   ![](https://burayimg.heisenw.com/blog/img/f855d959-abc5-4a99-bec8-797d197c7d39.webp)
 - 然后完成创建即可（其实可以勾选“创建之后自动启动虚拟机”，不过我忘了），创建之后回到`Virtualization Station`，找到刚才创建的虚拟机，点一下后面的齿轮，点开始。  
   ![](https://burayimg.heisenw.com/blog/img/a00840e9-6ef1-441c-9bcc-5d9b44762807.webp)  
-- 然后单机左下角这个小屏幕，就可以进入虚拟机的界面了。
+- 然后单击左下角这个小屏幕，就可以进入虚拟机的界面了。
   ![](https://burayimg.heisenw.com/blog/img/a94b1674-72b3-4069-8906-774b1e384ff2.webp)
 - 这里我遇到了一个问题，使用默认的`Graphical Install`(图形化安装)一直在报错，我也不知道是什么原因，如果遇到跟我一样的问题，可以重启虚拟机，然后选择`Rescuing Install`(应急模式安装)，所有选项默认即可。  
   ![](https://burayimg.heisenw.com/blog/img/51d4aeb6-d00c-4d81-a571-1c88c347b51c.webp)  
@@ -37,6 +37,6 @@
 
 ---
 
-> 作者: [Buray](http://www.buray.top)  
-> URL: http://www.buray.top/posts/qnap-fnos/  
+> : [Buray](https://buray.top)  
+> URL: https://buray.top/posts/qnap-fnos/  
 

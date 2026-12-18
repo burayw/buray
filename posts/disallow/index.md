@@ -46,6 +46,6 @@
 
 ---
 
-> 作者: [Buray](http://www.buray.top)  
-> URL: http://www.buray.top/posts/disallow/  
+> : [Buray](https://buray.top)  
+> URL: https://buray.top/posts/disallow/  
 

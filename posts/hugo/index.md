@@ -1,4 +1,4 @@
-# 使用hugo、Github和Cloudflare免费搭建个人博客
+# 使用 Hugo、GitHub 和 Cloudflare 免费搭建个人博客
 
 ![](https://burayimg.heisenw.com/blog/img/a3d62528-67ea-41a8-a7a0-b98c67ee3231.webp)
 前阵子给好大儿搭建博客的时候学着用hugo，边学边做，磕磕绊绊地好歹运行起来了，当时就想着，等做完了一定要做个笔记。
@@ -21,21 +21,21 @@
   [Emoji表情大全](https://emoji6.com/emojiall/)
   [icon图标下载](https://icon-icons.com/)
 
-### github
-打开[Github](https://github.com/)注册个github账号，现在大部分时间可以访问了，确实访问不了的，想办法科学。
+### GitHub
+打开 [GitHub](https://github.com/) 注册个 GitHub 账号，现在大部分时间可以访问了，确实访问不了的，想办法科学。
 ### cloudflare
 打开[Cloudflare](https://www.cloudflare-cn.com/)注册个账号，这个有中文版的，很简单。
 ### 域名
 想要自己的域名可以注册一个，不注册也行，使用cloudflare的二级域名，也很简短，*.pages.dav的域名也不是很难记。
-不过要是[用Cloudflare的R2对象存储做图床](https://www.buray.top/posts/cloudflare-r2/)的话，还是需要个自己的域名的，大部分顶级域名可以在cloudflare上直接注册，也可以在其他域名注册商那边注册后，托管到Cloudflare上面。域名注册商上网搜一大片，例如namesilo、godaddy、阿里云、腾讯云等，比比价格，哪儿合适在哪儿买，要注意续费价格，有的平台首年价格一般很低，但续费挺贵的。
+不过要是[用Cloudflare的R2对象存储做图床](https://buray.top/posts/cloudflare-r2/)的话，还是需要个自己的域名的，大部分顶级域名可以在cloudflare上直接注册，也可以在其他域名注册商那边注册后，托管到Cloudflare上面。域名注册商上网搜一大片，例如namesilo、godaddy、阿里云、腾讯云等，比比价格，哪儿合适在哪儿买，要注意续费价格，有的平台首年价格一般很低，但续费挺贵的。
 ## 本地搭建
 ### 下载hugo
-1. 打开[HUGO官网](https://gohugo.io/news/)下载最新版HUGO，根据自己的电脑系统下载对应的版本，注意使劲往下拉到底，下载`hugo_extended_withdeploy`版本，主要是有的主题不能适配单纯的`latest`版本hugo。
+1. 打开[Hugo 官网](https://gohugo.io/news/)下载最新版 Hugo，根据自己的电脑系统下载对应的版本，注意使劲往下拉到底，下载`hugo_extended_withdeploy`版本，主要是有的主题不能适配单纯的`latest`版本hugo。
 2. 在D盘（或者随便哪个盘）根目录下新建文件夹，命名`hugo`，将下载的hugo压缩包解压，把hugo.exe粘贴到`hugo`文件夹下。
 3. 打开`我的电脑`，在空白处右键➡️属性➡️高级系统设置➡️环境变量➡️系统变量，双击打开Path➡️新建➡️输入`D:\hugo`➡️一路`确定`保存。这一步不操作的话后面命令提示框无法运行`hugo`命令，会提示`'hugo' 不是内部或外部命令，也不是可运行的程序`。
 ### 创建网站
 1. 进入`D:\hugo`，在地址栏输入`cmd`回车，进入命令提示行。
-2. 输入`hugo new site xxx`回车（xxx可以改成你的，例如`myblog`，注意不能用中文）,会出现如下提示。
+2. 输入`hugo new site xxx`回车（xxx可以改成你的，例如`myblog`，注意不能用中文）,会出现如下提示。本教程用`myblog`作示例，我自己的站点目录是`D://hugo//buray`，下面的命令按你的实际目录替换即可。
    ```
     Microsoft Windows [版本 10.0.19044.3086]
     (c) Microsoft Corporation。保留所有权利。
@@ -58,9 +58,9 @@
 3. 可以看到`D:\hugo`文件夹下多了`xxx文件夹`，网站就算创建成功了。
   ![](https://burayimg.heisenw.com/blog/img/a00283f5-93fe-4217-82a7-e9e0e9b9facd.webp)
 ### 安装模板
-1. 登录[HUGO模板网站](https://themes.gohugo.io/)，挑一个自己喜欢的主题，本站使用的[FixIt](https://themes.gohugo.io/themes/fixit/)主题，主要是他有中文文档，非常详细和完整，并且一直在保持更新。其他主题也可以用，就是要花一点心思读一下文档，我个人建议新手小白从有中文文档的主题开始，一个主题弄明白了，其他主题的基本原理也差不多就搞懂了。
+1. 登录[Hugo 模板网站](https://themes.gohugo.io/)，挑一个自己喜欢的主题，本站使用的[FixIt](https://themes.gohugo.io/themes/fixit/)主题，主要是他有中文文档，非常详细和完整，并且一直在保持更新。其他主题也可以用，就是要花一点心思读一下文档，我个人建议新手小白从有中文文档的主题开始，一个主题弄明白了，其他主题的基本原理也差不多就搞懂了。
 ![](https://burayimg.heisenw.com/blog/img/1f66df2c-3ad7-4a47-8208-637e5360eb7c.webp)
-2. 以FixIt主题为例，点击`Download`跳转到[FixIt主题Github](https://github.com/hugo-fixit/FixIt)。
+2. 以FixIt主题为例，点击`Download`跳转到[FixIt 主题 GitHub](https://github.com/hugo-fixit/FixIt)。
 ![](https://burayimg.heisenw.com/blog/img/99da0069-b920-48c4-be0c-75555513edcc.webp)
 3. 点击右下角的`Releases`里面的`Latest`版本。写这篇文章的时候latest版本是`v0.3.20`，如果有新的正式版本可以下载新的，`Alpha`版本不建议新手用，部分功能可能尚未完善。等会一些了，可以玩玩。
 4. 拉到最底下`Assets`里面可以看到代码下载链接了，点击下载即可
@@ -1420,7 +1420,7 @@
       # whether to include Chinese/Japanese/Korean
       hasCJKLanguage = true
       ```
-   - `mainSections`填写`'posts'`,这一步很重要，具体原因见[解决 HUGO 文档（Archives）中不显示文章的问题](https://www.buray.top/posts/fixed-up-hugo-no-archives/)。
+   - `mainSections`填写`'posts'`,这一步很重要，具体原因见[解决 Hugo 文档（Archives）中不显示文章的问题](https://buray.top/posts/fixed-up-hugo-no-archives/)。
 3. 写一篇文章
    - 在`D:\hugo\myblog\content\posts`文件夹内新建个文本文档，修改文件名为`firstpost.md`（也可以随便叫别的什么名字，只要是英文名就行，后缀一定要`.md`）
    - 用VS code打开这个文件，把下面的内容粘贴进去：
@@ -1444,23 +1444,120 @@
    - 两个`---`中间的是头文件，以后每一篇文章都要有这个东西;
    - `title`是文章标题，可以用中文了;
    - `date`是文章发布日期，格式为`yyyy-mm-dd`;
-   - `slug`是自定义短链接，例如写`fist-post`,那么这篇文章的链接就是`https://你的域名/posts/first-post/`,对SEO有点用;
-   - `featuredImagePreview`是封面图片，在网站首页的文章列表中显示的封面图，但不在文章内显示，相对路径或者网络图片链接都可以，不过相对路径挺麻烦的，特别是使用Github时，我用CF做图床，使用的图片链接，用CF做图床可以参考[使用 Cloudflare R2 搭建免费图床](https://www.buray.top/posts/cloudflare-r2/);
+   - `slug`是自定义短链接，例如写`first-post`,那么这篇文章的链接就是`https://你的域名/posts/first-post/`,对SEO有点用;
+   - `featuredImagePreview`是封面图片，在网站首页的文章列表中显示的封面图，但不在文章内显示，相对路径或者网络图片链接都可以，不过相对路径挺麻烦的，特别是使用 GitHub 时，我用CF做图床，使用的图片链接，用CF做图床可以参考[使用 Cloudflare R2 搭建免费图床](https://buray.top/posts/cloudflare-r2/);
    - `categories`是文章分类，根据自己的实际情况填就行，可以填1个，也可以填多个；
    - `tags`是文章标签，也算是分类方式的一种吧，也是根据自己的实际情况填就行，可以填1个，也可以填多个。
-   - 下面写文章内容，可能需要学一点markdown语法，不过很简单，可以参考[Markdown 语法学习](https://www.buray.top/posts/markdown-notes/)这篇文章。
+   - 下面写文章内容，可能需要学一点 Markdown 语法，不过很简单，可以参考[Markdown 语法学习](https://buray.top/posts/markdown-notes/)这篇文章。
    - 写完后保存即可。
 4. 新增别的文章跟上面的操作一样，新建个`.md`文件就行。
 5. 回到网站根目录`D:\hugo\myblog\`，在地址栏输入`cmd`回车，进入命令提示行。输入`hugo server`回车。看到`Web Server is available at http://localhost:1313/ (bind address 127.0.0.1)`就算是本地搭建成功了
 ![](https://burayimg.heisenw.com/blog/img/6ed4d383-3585-41f2-94c0-58f793751dfe.webp)
 6. 在浏览器打开`http://localhost:1313/`链接，就能看到网站的样子了。
-## Github配置【待更新】
-## Cloudflare配置【待更新】
+## GitHub 配置
+
+本站的源码和发布文件放在两个仓库里：源码仓库用来写作和版本管理，`burayw/buray` 用来存放生成的静态页面。自动部署靠源码仓库里的 `.github/workflows/hugo_deploy.yaml`，下面按这个文件的实际内容讲。
+
+### 1. 建两个仓库
+
+- 在 GitHub 上新建一个仓库放源码，名字随便起，例如 `buray`。
+- 再建一个仓库放发布文件，本项目用的是 `burayw/buray`。发布仓库不需要放源码，只接收构建好的 `public` 目录。
+- 本地进入`D:\hugo\buray`，执行`git init`，把源码提交并推送到源码仓库的`main`分支。workflow 里触发条件写的是`push`到`main`，推到其他分支不会触发部署。
+
+### 2. 生成 Token
+
+- 打开 GitHub 右上角头像➡️Settings➡️Developer settings➡️Personal access tokens，生成一个新的 token（classic 就行），权限勾选`repo`。
+- token 只在创建时显示一次，复制下来备用，关掉页面就找不回来了。
+
+### 3. 添加 Secret
+
+- 进入源码仓库➡️Settings➡️Secrets and variables➡️Actions➡️New repository secret。
+- 名称必须填`BURAY_TOKEN`，跟 workflow 里`${{ secrets.BURAY_TOKEN }}`这一行对应；值填刚才复制的 token。名字写错的话，Actions 会报认证失败。
+- token 不要写进仓库任何文件里，只放在这个 Secret 中。
+
+### 4. workflow 文件做了什么
+
+你仓库里的`.github/workflows/hugo_deploy.yaml`内容如下，这里只解释每一段的作用：
+
+```yaml
+name: deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+        - name: Checkout
+          uses: actions/checkout@v4
+          with:
+              fetch-depth: 0
+
+        - name: Setup Hugo
+          uses: peaceiris/actions-hugo@v3
+          with:
+              hugo-version: "latest"
+              extended: true
+
+        - name: Build Web
+          run: hugo -D
+
+        - name: Deploy Web
+          uses: peaceiris/actions-gh-pages@v4
+          with:
+              PERSONAL_TOKEN: ${{ secrets.BURAY_TOKEN }}
+              EXTERNAL_REPOSITORY: burayw/buray
+              PUBLISH_BRANCH: main
+              PUBLISH_DIR: ./public
+              commit_message: auto deploy
+```
+
+- `actions/checkout@v4`：拉取源码，`fetch-depth: 0`表示取完整 Git 历史；
+- `peaceiris/actions-hugo@v3`：安装 Hugo，`hugo-version: "latest"`配`extended: true`，跟前面本地下载的 extended 版本对应；
+- `hugo -D`：生成站点，`-D`会把草稿也一起渲染出来，不想发布草稿的话可以改成`hugo`；
+- `peaceiris/actions-gh-pages@v4`：把`./public`目录推到`burayw/buray`的`main`分支，提交信息固定写`auto deploy`。
+
+### 5. 验证部署
+
+- 随便改一篇文章，`git add .`➡️`git commit -m "试试自动部署"`➡️`git push`到`main`。
+- 打开源码仓库的 Actions 页，能看到一个叫`deploy`的任务；跑完后显示绿色对勾就成功了。
+- 再到`burayw/buray`的`main`分支看一眼，应该多了一条`auto deploy`提交，说明新页面已经推上去了。
+
+要注意：如果换了自己的发布仓库，workflow 第 31 行的`EXTERNAL_REPOSITORY`要跟着改；Secret 名字没改的话，第 30 行不用动。
+
+## Cloudflare 配置
+
+仓库里没有 Cloudflare 的配置文件，所以这一节只写本站能确定的部分，面板上的具体数值以你自己账号里的实际设置为准。
+
+### 1. 域名接入
+
+- 注册 Cloudflare 账号，添加站点`buray.top`，按提示把域名的 NS 改成 Cloudflare 给的两条地址。
+- 等状态变成活动后，在 SSL/TLS 里把加密模式打开。本站现在是通过`https://buray.top`访问的，说明 HTTPS 这一环已经通了。
+
+### 2. 绑定发布地址
+
+- 发布仓库`burayw/buray`的`main`分支就是静态页面来源。在 Cloudflare 里把`buray.top`指向这个来源，浏览器才能用自定义域名打开网站。
+- 你现在已经能正常访问，这一步不用重复做；换成新域名时再回来设置即可。
+
+### 3. 图床
+
+- 文章里的图片不在站点仓库里，而是放在 Cloudflare R2 上，用的是自定义域`burayimg.heisenw.com`。
+- R2 的建桶、API 令牌和上传脚本，见[使用 Cloudflare R2 搭建免费图床](https://buray.top/posts/cloudflare-r2/)。这就是前面说的"用 CF 做图床"的具体做法，好处是仓库里不用堆图片文件。
+
+### 4. 两边的关系
+
+- GitHub Actions 只负责"构建 + 推送到发布仓库"，workflow 里没有调用 Cloudflare 的接口，也不需要填 Cloudflare 的密钥。
+- Cloudflare 这边负责域名解析、HTTPS 和图片托管。两边通过域名衔接，以后写文章只要 push 源码，不用动 Cloudflare。
+
+到这里，从本地写文章到线上能看到，整个流程就通了。
 
 
 
 ---
 
-> 作者: [Buray](http://www.buray.top)  
-> URL: http://www.buray.top/posts/hugo/  
+> : [Buray](https://buray.top)  
+> URL: https://buray.top/posts/hugo/  
 

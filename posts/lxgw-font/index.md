@@ -5,7 +5,7 @@
 
 ## 字体来源  
 
-[霞鹜文楷Github](https://github.com/lxgw/LxgwWenKai)  
+[霞鹜文楷 GitHub](https://github.com/lxgw/LxgwWenKai)  
 [霞鹜文楷屏幕阅读版](https://github.com/CMBill/lxgw-wenkai-screen-web)  
 
 屏幕阅读版比原版更适用屏幕显示，区别其实不是很大，但是看着更顺眼一些。  
@@ -85,6 +85,6 @@
 
 ---
 
-> 作者: [Buray](http://www.buray.top)  
-> URL: http://www.buray.top/posts/lxgw-font/  
+> : [Buray](https://buray.top)  
+> URL: https://buray.top/posts/lxgw-font/  
 
