@@ -258,7 +258,7 @@
   例如第一个缺失模块提示一般是`ModuleNotFoundError: No module named 'keyboard'`，那么就接着输入`pip install keyboard`进行安装，安装完成后再运行`python r2.py`，会提示第二个缺失模块，依次安装即可。  
   需要注意的是，期间会有一个提示`PIL`模块缺失，这个模块直接`pip install PIL`是安装不了的，因为`PIL`是一个简写，指的是`基于Python的图像处理库`，库名应该是`pillow`，安装这个库的时候使用`pip install pillow`，其他的缺失库都按照提示安装就行。  
 - 全部安装后运行`python r2.py`会有如下提示：  
-  ![](https://img.heisenw.com/blog/img/39e45501-46ee-4c19-90bc-6e91469e3354.webp)  
+  ![](https://img.buray.top/blog/img/9de2ea5b-ebb7-4463-90c5-08541610cd29.webp)  
 - 使用的时候也很简单，确保py脚本运行状态后，再md文件中使用`Ctrl+Alt+V`快捷键，图片就会自动上传到图床中，同时自动在你的md文件光标处输入图片链接：  
   ![](https://img.buray.top/blog/img/c232914b-a194-4c6e-bdf7-9d5f202a854b.webp)  
   ![](https://img.buray.top/blog/img/288eacef-b1d3-4a36-94de-86d40726bf1d.webp)  
