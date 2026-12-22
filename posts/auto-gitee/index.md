@@ -1,7 +1,7 @@
 # 本地自动推送Gitee
 
 
-![](https://burayimg.heisenw.com/blog/img/ea4c9f40-20d7-4b6a-a0b7-769a3bb0257c.webp)
+![](https://img.buray.top/blog/img/ea4c9f40-20d7-4b6a-a0b7-769a3bb0257c.webp)
 
 - 脚本
   

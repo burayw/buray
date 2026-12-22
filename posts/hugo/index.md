@@ -1,6 +1,6 @@
 # 使用 Hugo、GitHub 和 Cloudflare 免费搭建个人博客
 
-![](https://burayimg.heisenw.com/blog/img/a3d62528-67ea-41a8-a7a0-b98c67ee3231.webp)
+![](https://img.buray.top/blog/img/a3d62528-67ea-41a8-a7a0-b98c67ee3231.webp)
 前阵子给好大儿搭建博客的时候学着用hugo，边学边做，磕磕绊绊地好歹运行起来了，当时就想着，等做完了一定要做个笔记。
 
 ## 前期准备
@@ -16,7 +16,7 @@
 上面4个插件都是即装即用，不需要额外设置，非常适合新手。
 - VS Code插件安装笔记
   VS Code主界面左侧点击“扩展”图标，然后搜索插件，搜到后点击“安装”就可以了
-  ![](https://burayimg.heisenw.com/blog/img/146f1ad1-85f9-4672-9b78-31087fa32b7e.webp)
+  ![](https://img.buray.top/blog/img/146f1ad1-85f9-4672-9b78-31087fa32b7e.webp)
 #### 工具网站
   [Emoji表情大全](https://emoji6.com/emojiall/)
   [icon图标下载](https://icon-icons.com/)
@@ -56,15 +56,15 @@
     See documentation at https://gohugo.io/.
    ```
 3. 可以看到`D:\hugo`文件夹下多了`xxx文件夹`，网站就算创建成功了。
-  ![](https://burayimg.heisenw.com/blog/img/a00283f5-93fe-4217-82a7-e9e0e9b9facd.webp)
+  ![](https://img.buray.top/blog/img/a00283f5-93fe-4217-82a7-e9e0e9b9facd.webp)
 ### 安装模板
 1. 登录[Hugo 模板网站](https://themes.gohugo.io/)，挑一个自己喜欢的主题，本站使用的[FixIt](https://themes.gohugo.io/themes/fixit/)主题，主要是他有中文文档，非常详细和完整，并且一直在保持更新。其他主题也可以用，就是要花一点心思读一下文档，我个人建议新手小白从有中文文档的主题开始，一个主题弄明白了，其他主题的基本原理也差不多就搞懂了。
-![](https://burayimg.heisenw.com/blog/img/1f66df2c-3ad7-4a47-8208-637e5360eb7c.webp)
+![](https://img.buray.top/blog/img/1f66df2c-3ad7-4a47-8208-637e5360eb7c.webp)
 2. 以FixIt主题为例，点击`Download`跳转到[FixIt 主题 GitHub](https://github.com/hugo-fixit/FixIt)。
-![](https://burayimg.heisenw.com/blog/img/99da0069-b920-48c4-be0c-75555513edcc.webp)
+![](https://img.buray.top/blog/img/99da0069-b920-48c4-be0c-75555513edcc.webp)
 3. 点击右下角的`Releases`里面的`Latest`版本。写这篇文章的时候latest版本是`v0.3.20`，如果有新的正式版本可以下载新的，`Alpha`版本不建议新手用，部分功能可能尚未完善。等会一些了，可以玩玩。
 4. 拉到最底下`Assets`里面可以看到代码下载链接了，点击下载即可
-![](https://burayimg.heisenw.com/blog/img/394758f8-ae41-4df4-ae0a-944ed73f8fb9.webp)
+![](https://img.buray.top/blog/img/394758f8-ae41-4df4-ae0a-944ed73f8fb9.webp)
 5. 下载后的文件解压得到`FixIt-0.3.20`文件夹，修改文件夹名为`FixIt`（为了方便后面调用），复制这个文件夹到`D:\hugo\myblog\themes\`文件夹下。
 6. 在文件夹内找到`hugo.toml`文件，复制到网站根目录`D:\hugo\myblog\`下，替换掉原来的`hugo.toml`文件。
 7. 在网站根目录`D:\hugo\myblog\`下新建`content`文件夹，`content`下新建`posts`文件夹，以后写的文章都放在这个文件夹里。
@@ -1452,7 +1452,7 @@
    - 写完后保存即可。
 4. 新增别的文章跟上面的操作一样，新建个`.md`文件就行。
 5. 回到网站根目录`D:\hugo\myblog\`，在地址栏输入`cmd`回车，进入命令提示行。输入`hugo server`回车。看到`Web Server is available at http://localhost:1313/ (bind address 127.0.0.1)`就算是本地搭建成功了
-![](https://burayimg.heisenw.com/blog/img/6ed4d383-3585-41f2-94c0-58f793751dfe.webp)
+![](https://img.buray.top/blog/img/6ed4d383-3585-41f2-94c0-58f793751dfe.webp)
 6. 在浏览器打开`http://localhost:1313/`链接，就能看到网站的样子了。
 ## GitHub 配置
 
@@ -1544,7 +1544,7 @@ jobs:
 
 ### 3. 图床
 
-- 文章里的图片不在站点仓库里，而是放在 Cloudflare R2 上，用的是自定义域`burayimg.heisenw.com`。
+- 文章里的图片不在站点仓库里，而是放在 Cloudflare R2 上，用的是自定义域`img.buray.top`。
 - R2 的建桶、API 令牌和上传脚本，见[使用 Cloudflare R2 搭建免费图床](https://buray.top/posts/cloudflare-r2/)。这就是前面说的"用 CF 做图床"的具体做法，好处是仓库里不用堆图片文件。
 
 ### 4. 两边的关系

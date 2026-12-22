@@ -1,7 +1,7 @@
 # 失败的移动硬盘分区恢复
 
 
-![](https://burayimg.heisenw.com/blog/img/79459d82-93a3-49ff-bcb1-4076e6392d0a.webp)
+![](https://img.buray.top/blog/img/79459d82-93a3-49ff-bcb1-4076e6392d0a.webp)
 
 ## 移动硬盘分区恢复
 

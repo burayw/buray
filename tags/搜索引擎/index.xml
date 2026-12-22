@@ -16,7 +16,7 @@
       <pubDate>Thu, 22 Sep 2022 00:00:00 +0000</pubDate><author>buray@qq.com (Buray)</author>
       <guid>https://buray.top/posts/disallow/</guid>
       <category domain="https://buray.top/categories/%E7%AC%94%E8%AE%B0/">笔记</category>
-      <description>&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#39;https://burayimg.heisenw.com/blog/img/b1fb23cf-7119-4f6a-afa1-19881abdf2c0.webp&#39; alt=&#34;https://burayimg.heisenw.com/blog/img/b1fb23cf-7119-4f6a-afa1-19881abdf2c0.webp&#34;&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;因为做单位内部使用的网站，有部分内容不想公开，所以希望屏蔽所有搜索引擎，整理了网上的几种方法，参考&lt;a href=&#34;https://www.rmnof.com/article/block-search-indexing/&#34;target=&#34;_blank&#34; rel=&#34;external nofollow noopener noreferrer&#34;&gt;通过nginx禁止搜索引擎抓取和收录&lt;/a&gt;这篇文章实现。&lt;/p&gt;</description>
+      <description>&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#39;https://img.buray.top/blog/img/b1fb23cf-7119-4f6a-afa1-19881abdf2c0.webp&#39; alt=&#34;https://img.buray.top/blog/img/b1fb23cf-7119-4f6a-afa1-19881abdf2c0.webp&#34;&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;因为做单位内部使用的网站，有部分内容不想公开，所以希望屏蔽所有搜索引擎，整理了网上的几种方法，参考&lt;a href=&#34;https://www.rmnof.com/article/block-search-indexing/&#34;target=&#34;_blank&#34; rel=&#34;external nofollow noopener noreferrer&#34;&gt;通过nginx禁止搜索引擎抓取和收录&lt;/a&gt;这篇文章实现。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

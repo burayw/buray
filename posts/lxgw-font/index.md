@@ -1,6 +1,6 @@
 # 关于本站字体-霞鹜文楷
 
-![](https://burayimg.heisenw.com/blog/img/6bd9a05a-0231-4bbe-a963-6885b377c293.webp)
+![](https://img.buray.top/blog/img/6bd9a05a-0231-4bbe-a963-6885b377c293.webp)
 其实我平时不怎么在意网页字体什么的，直到无意间看到了霞鹜文楷，真漂亮啊，而且免费开源可商用，于是就用上了。  
 
 ## 字体来源  

@@ -3,9 +3,9 @@
 
 搭建这个博客用的[Hugo](https://gohugo.io/)，[FixIt](https://github.com/hugo-fixit/FixIt)主题，按照文档配置好之后，发现主页没有文章列表，点进Archives里面也没有，自己没什么基础，百思不得其解，网上也没搜到解决方案。  
 
-![](https://burayimg.heisenw.com/blog/img/e66a61c3-ecad-4a51-923d-0d52e048cc88.webp)
+![](https://img.buray.top/blog/img/e66a61c3-ecad-4a51-923d-0d52e048cc88.webp)
 
-![](https://burayimg.heisenw.com/blog/img/5216368c-8a1b-4757-a0bb-f9e362afbdff.webp)
+![](https://img.buray.top/blog/img/5216368c-8a1b-4757-a0bb-f9e362afbdff.webp)
 
 想到个笨办法，找了另一个主题的hugo.toml文件一项一项对比，发现不同的地方就改改看看，还真找到了问题所在：  
 
@@ -26,7 +26,7 @@ mainSections = ['posts']
 
 恢复正常了，要注意toml的语法，Hugo官方文档有描述
 
-![](https://burayimg.heisenw.com/blog/img/fb2c6463-f0b0-43a1-866c-906c20e85a70.webp)
+![](https://img.buray.top/blog/img/fb2c6463-f0b0-43a1-866c-906c20e85a70.webp)
 
 
 ---

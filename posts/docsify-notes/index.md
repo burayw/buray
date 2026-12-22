@@ -1,7 +1,7 @@
 # Docsify学习笔记
 
 
-![](https://burayimg.heisenw.com/blog/img/bb3b1351-17dd-4e29-a810-ac70f6590340.webp)
+![](https://img.buray.top/blog/img/bb3b1351-17dd-4e29-a810-ac70f6590340.webp)
 
 ## docsify本地部署
 

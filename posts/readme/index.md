@@ -1,7 +1,7 @@
 # 关于本站
 
 
-![](https://burayimg.heisenw.com/blog/img/e3fd7ac4-1192-40bd-bf2d-b35669e1be8e.webp)
+![](https://img.buray.top/blog/img/e3fd7ac4-1192-40bd-bf2d-b35669e1be8e.webp)
 # 君子不器 成己达人
 
  现在玩博客的都可以算是珍稀动物了吧  

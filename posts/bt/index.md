@@ -1,7 +1,7 @@
 # 宝塔面板学习笔记
 
 
-![](https://burayimg.heisenw.com/blog/img/61e91a6a-f3b4-4b36-a79a-1d983343bf02.webp)
+![](https://img.buray.top/blog/img/61e91a6a-f3b4-4b36-a79a-1d983343bf02.webp)
 ## 使用宝塔webhook自动拉取gitee项目
 - 这个功能可以参考我之前写的[docsify学习笔记](/docsify-notes)中有关`宝塔面板同步gitee`部分内容。
 ## 反向代理实现域名免端口登录面板

@@ -1,7 +1,7 @@
 # 禁止搜索引擎收录
 
 
-![](https://burayimg.heisenw.com/blog/img/b1fb23cf-7119-4f6a-afa1-19881abdf2c0.webp)
+![](https://img.buray.top/blog/img/b1fb23cf-7119-4f6a-afa1-19881abdf2c0.webp)
 
 - 因为做单位内部使用的网站，有部分内容不想公开，所以希望屏蔽所有搜索引擎，整理了网上的几种方法，参考[通过nginx禁止搜索引擎抓取和收录](https://www.rmnof.com/article/block-search-indexing/)这篇文章实现。
   

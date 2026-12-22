@@ -165,29 +165,29 @@
 - 显示效果：  
   
   ```
-  ![头像](https://burayimg.heisenw.com/blog/img/a6c9b1f7-6da1-4978-bedf-29b03325cace.webp)
+  ![头像](https://img.buray.top/blog/img/a6c9b1f7-6da1-4978-bedf-29b03325cace.webp)
   ```
   
-  ![头像](https://burayimg.heisenw.com/blog/img/a6c9b1f7-6da1-4978-bedf-29b03325cace.webp)
+  ![头像](https://img.buray.top/blog/img/a6c9b1f7-6da1-4978-bedf-29b03325cace.webp)
 
-![](https://burayimg.heisenw.com/blog/img/a6c9b1f7-6da1-4978-bedf-29b03325cace.webp)
+![](https://img.buray.top/blog/img/a6c9b1f7-6da1-4978-bedf-29b03325cace.webp)
 
 - 也可以像网址那样对图片使用变量
   
   ```
   这个图片链接用1作为网址变量[头像][1]
   然后在文档的结尾为变量赋值（网址）
-  【1】: (https://burayimg.heisenw.com/blog/img/a6c9b1f7-6da1-4978-bedf-29b03325cace.webp)
+  【1】: (https://img.buray.top/blog/img/a6c9b1f7-6da1-4978-bedf-29b03325cace.webp)
   ★为了显示方便，我把[]替换成了【】
   ```
 
 - Markdown 没有办法指定图片的高度与宽度，如果需要的话，可以使用HTML`<img>标签`：
   
   ```
-  <img src="https://burayimg.heisenw.com/blog/img/a6c9b1f7-6da1-4978-bedf-29b03325cace.webp" width=10%>
+  <img src="https://img.buray.top/blog/img/a6c9b1f7-6da1-4978-bedf-29b03325cace.webp" width=10%>
   ```
   
-  <img src="https://burayimg.heisenw.com/blog/img/a6c9b1f7-6da1-4978-bedf-29b03325cace.webp" width=10%>
+  <img src="https://img.buray.top/blog/img/a6c9b1f7-6da1-4978-bedf-29b03325cace.webp" width=10%>
 
 - 本文大量参考[《Markdown常用语法汇总》](https://zhuanlan.zhihu.com/p/108984311)
 
