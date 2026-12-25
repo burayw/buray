@@ -603,6 +603,6 @@
 
 ---
 
-> : [Buray](https://buray.top)  
+> 作者: [Buray](https://buray.top)  
 > URL: https://buray.top/posts/docsify-notes/  
 

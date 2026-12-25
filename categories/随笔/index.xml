@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>随笔 - category - Buray&#39;s Blog</title>
+    <title>随笔 - 分类 - Buray&#39;s Blog</title>
     <link>https://buray.top/categories/%E9%9A%8F%E7%AC%94/</link>
-    <description>Buray&#39;s Blog</description>
+    <description>Buray&#39;s Blog（不懂就问的杂学笔记），记录 Hugo 建站、Cloudflare R2 图床、NAS 与威联通、Arduino 单片机、EasyTier 与 Moonlight 远程串流、Markdown 等个人技术实践与生活随笔。</description>
     <generator>Hugo 0.151.1 &amp; FixIt v0.3.20</generator>
     <language>zh</language>
     <managingEditor>buray@qq.com (Buray)</managingEditor>
     <webMaster>buray@qq.com (Buray)</webMaster>
-    <lastBuildDate>Sun, 04 Jan 2009 00:00:00 +0000</lastBuildDate>
+    <copyright>© 2026 Buray&#39;s Blog</copyright>
+    <lastBuildDate>Mon, 15 Dec 2025 19:01:55 +0800</lastBuildDate>
     <atom:link href="https://buray.top/categories/%E9%9A%8F%E7%AC%94/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>忆十年（前接后续三十多年）</title>

@@ -239,6 +239,6 @@ QuFirewall 没有“保存”按钮。要让规则生效需两级确认：规则
 
 ---
 
-> : [Buray](https://buray.top)  
+> 作者: [Buray](https://buray.top)  
 > URL: https://buray.top/posts/wol-easytier-moonlight/  
 

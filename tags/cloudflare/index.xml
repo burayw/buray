@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Cloudflare - tag - Buray&#39;s Blog</title>
+    <title>Cloudflare - 标签 - Buray&#39;s Blog</title>
     <link>https://buray.top/tags/cloudflare/</link>
-    <description>Buray&#39;s Blog</description>
+    <description>Buray&#39;s Blog（不懂就问的杂学笔记），记录 Hugo 建站、Cloudflare R2 图床、NAS 与威联通、Arduino 单片机、EasyTier 与 Moonlight 远程串流、Markdown 等个人技术实践与生活随笔。</description>
     <generator>Hugo 0.151.1 &amp; FixIt v0.3.20</generator>
     <language>zh</language>
     <managingEditor>buray@qq.com (Buray)</managingEditor>
     <webMaster>buray@qq.com (Buray)</webMaster>
-    <lastBuildDate>Wed, 05 Nov 2025 00:00:00 +0000</lastBuildDate>
+    <copyright>© 2026 Buray&#39;s Blog</copyright>
+    <lastBuildDate>Tue, 22 Dec 2026 11:23:40 +0800</lastBuildDate>
     <atom:link href="https://buray.top/tags/cloudflare/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>使用Cloudflare R2 搭建免费图床</title>

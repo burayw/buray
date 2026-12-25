@@ -288,6 +288,6 @@ DynamicJsonDocument doc(4096);
 
 ---
 
-> : [Buray](https://buray.top)  
-> URL: https://buray.top/posts/arduinojsonmanual/  
+> 作者: [Buray](https://buray.top)  
+> URL: https://buray.top/posts/arduinojson-manual/  
 

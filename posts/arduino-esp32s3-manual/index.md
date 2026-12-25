@@ -542,6 +542,6 @@ void loop() {
 
 ---
 
-> : [Buray](https://buray.top)  
-> URL: https://buray.top/posts/arduinoesp32s3manual/  
+> 作者: [Buray](https://buray.top)  
+> URL: https://buray.top/posts/arduino-esp32s3-manual/  
 

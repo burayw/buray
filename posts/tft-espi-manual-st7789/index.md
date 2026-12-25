@@ -227,6 +227,6 @@ TFT_WHITE       0xFFFF
 
 ---
 
-> : [Buray](https://buray.top)  
-> URL: https://buray.top/posts/tftespimanual-st7789/  
+> 作者: [Buray](https://buray.top)  
+> URL: https://buray.top/posts/tft-espi-manual-st7789/  
 

@@ -13,8 +13,9 @@
   <meta itemprop="description" content="场景：家中有一台台式游戏主机（局域网内用 Sunshine &#43; Moonlight 串流），一台 24 小时开机的威联通 NAS。目标是在外网用手机或笔记本远程唤醒主机并串流使用，全程以图形界面操作为主。
 实施时间：2026-12-13 至 2026-12-18。整理日期：2026-12-18。">
   <meta itemprop="datePublished" content="2026-12-18T00:00:00+00:00">
-  <meta itemprop="dateModified" content="2026-12-18T00:00:00+00:00">
+  <meta itemprop="dateModified" content="2026-12-18T22:56:54+08:00">
   <meta itemprop="wordCount" content="4618">
+  <meta itemprop="image" content="https://img.buray.top/blog/img/a6c9b1f7-6da1-4978-bedf-29b03325cace.webp">
   <meta itemprop="keywords" content="威联通,NAS,WoL,EasyTier,Moonlight,远程串流"><meta property="og:url" content="https://buray.top/posts/wol-easytier-moonlight/">
   <meta property="og:site_name" content="Buray&#39;s Blog">
   <meta property="og:title" content="家庭主机远程唤醒与远程串流实战指南">
@@ -24,15 +25,17 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2026-12-18T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-18T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-18T22:56:54+08:00">
     <meta property="article:tag" content="威联通">
     <meta property="article:tag" content="NAS">
     <meta property="article:tag" content="WoL">
     <meta property="article:tag" content="EasyTier">
     <meta property="article:tag" content="Moonlight">
     <meta property="article:tag" content="远程串流">
+    <meta property="og:image" content="https://img.buray.top/blog/img/a6c9b1f7-6da1-4978-bedf-29b03325cace.webp">
 
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://img.buray.top/blog/img/a6c9b1f7-6da1-4978-bedf-29b03325cace.webp">
   <meta name="twitter:title" content="家庭主机远程唤醒与远程串流实战指南">
   <meta name="twitter:description" content="场景：家中有一台台式游戏主机（局域网内用 Sunshine &#43; Moonlight 串流），一台 24 小时开机的威联通 NAS。目标是在外网用手机或笔记本远程唤醒主机并串流使用，全程以图形界面操作为主。
 实施时间：2026-12-13 至 2026-12-18。整理日期：2026-12-18。">
@@ -51,7 +54,7 @@
       "@type": "WebPage",
       "@id": "https:\/\/buray.top\/posts\/wol-easytier-moonlight\/"
     },"image": ["https:\/\/img.buray.top\/blog\/img\/a6c9b1f7-6da1-4978-bedf-29b03325cace.webp"],"genre": "posts","keywords": "威联通, NAS, WoL, EasyTier, Moonlight, 远程串流","wordcount":  4618 ,
-    "url": "https:\/\/buray.top\/posts\/wol-easytier-moonlight\/","datePublished": "2026-12-18T00:00:00+00:00","dateModified": "2026-12-18T00:00:00+00:00","publisher": {
+    "url": "https:\/\/buray.top\/posts\/wol-easytier-moonlight\/","datePublished": "2026-12-18T00:00:00+00:00","dateModified": "2026-12-18T22:56:54+08:00","license": "© 2026 Buray's Blog","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -70,17 +73,17 @@
               <a class="menu-link" href="/categories/"><i class="fa-solid fa-folder-tree fa-fw fa-sm" aria-hidden="true"></i> 分类</a></li><li class="menu-item">
               <a class="menu-link" href="/tags/"><i class="fa-solid fa-tags fa-fw fa-sm" aria-hidden="true"></i> 标签</a></li><li class="menu-item">
               <a class="menu-link" href="/posts/readme/"><i class="fa-solid fa-user fa-fw fa-sm" aria-hidden="true"></i> 关于</a></li><li class="menu-item delimiter"></li><li class="menu-item search" id="search-desktop">
-            <input type="text" placeholder="" id="search-input-desktop">
-            <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="">
+            <input type="text" placeholder="搜索文章标题或内容……" id="search-input-desktop">
+            <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="搜索">
               <i class="fa-solid fa-search fa-fw" aria-hidden="true"></i>
             </a>
-            <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="">
+            <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="清空">
               <i class="fa-solid fa-times-circle fa-fw" aria-hidden="true"></i>
             </a>
             <span class="search-button search-loading" id="search-loading-desktop">
               <i class="fa-solid fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
             </span>
-          </li><li class="menu-item theme-switch" title="">
+          </li><li class="menu-item theme-switch" title="切换主题">
           <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
         </li></ul>
     </nav>
@@ -97,11 +100,11 @@
     <nav>
       <ul class="menu" id="menu-mobile"><li class="search-wrapper">
             <div class="search mobile" id="search-mobile">
-              <input type="text" placeholder="" id="search-input-mobile">
-              <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="">
+              <input type="text" placeholder="搜索文章标题或内容……" id="search-input-mobile">
+              <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="搜索">
                 <i class="fa-solid fa-search fa-fw" aria-hidden="true"></i>
               </a>
-              <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="">
+              <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="清空">
                 <i class="fa-solid fa-times-circle fa-fw" aria-hidden="true"></i>
               </a>
               <span class="search-button search-loading" id="search-loading-mobile">
@@ -109,10 +112,10 @@
               </span>
             </div>
             <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
-              
+              取消
             </a>
           </li><li class="menu-item"><a class="menu-link" href="/"><i class="fa-solid fa-house fa-fw fa-sm" aria-hidden="true"></i> 首页</a></li><li class="menu-item"><a class="menu-link" href="/archives/"><i class="fa-solid fa-archive fa-fw fa-sm" aria-hidden="true"></i> 文档</a></li><li class="menu-item"><a class="menu-link" href="/categories/"><i class="fa-solid fa-folder-tree fa-fw fa-sm" aria-hidden="true"></i> 分类</a></li><li class="menu-item"><a class="menu-link" href="/tags/"><i class="fa-solid fa-tags fa-fw fa-sm" aria-hidden="true"></i> 标签</a></li><li class="menu-item"><a class="menu-link" href="/posts/readme/"><i class="fa-solid fa-user fa-fw fa-sm" aria-hidden="true"></i> 关于</a></li><li class="menu-item menu-system">
-          <span class="menu-system-item theme-switch" title=""><i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i></span></li>
+          <span class="menu-system-item theme-switch" title="切换主题"><i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i></span></li>
       </ul>
     </nav>
   </div>
@@ -122,18 +125,18 @@
   <div class="search-dropdown mobile">
     <div id="search-dropdown-mobile"></div>
   </div><nav aria-label="breadcrumb" class="breadcrumb-container">
-    <ol class="breadcrumb"><li class="breadcrumb-item" data-separator="/"><a href="/" title="Buray&#39;s Blog"></a></li><li class="breadcrumb-item" data-separator="/"><a href="/posts/" title="Posts">Posts</a></li><li class="breadcrumb-item active" data-separator="/" aria-current="page">家庭主机远程唤醒与远程串流实战指南</li>
+    <ol class="breadcrumb"><li class="breadcrumb-item" data-separator="/"><a href="/" title="Buray&#39;s Blog">主页</a></li><li class="breadcrumb-item" data-separator="/"><a href="/posts/" title="Posts">文章</a></li><li class="breadcrumb-item active" data-separator="/" aria-current="page">家庭主机远程唤醒与远程串流实战指南</li>
     </ol>
-  </nav><main class="container"><aside class="aside-collection animate__animated animate__fadeIn animate__faster" aria-label=""></aside>
+  </nav><main class="container"><aside class="aside-collection animate__animated animate__fadeIn animate__faster" aria-label="合集"></aside>
 
   <article class="page single">
     <div class="header"><h1 class="single-title animate__animated animate__flipInX"><span>家庭主机远程唤醒与远程串流实战指南</span>
       </h1></div><div class="post-meta">
-      <div class="post-meta-line"><span class="post-author"><a href="https://buray.top"target="_blank" rel="external nofollow noopener noreferrer author" class="author"><i class="fa-solid fa-user-circle" aria-hidden="true"></i>
-    Buray</a></span><span class="post-included-in">&nbsp;</span></div><div class="post-meta-line"><span title=""><i class="fa-solid fa-calendar-days fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-18">2026-12-18</time></span>&nbsp;<span title=""><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i></span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i></span>&nbsp;</div>
+      <div class="post-meta-line"><span class="post-author"><a href="https://buray.top" title="作者"target="_blank" rel="external nofollow noopener noreferrer author" class="author"><i class="fa-solid fa-user-circle" aria-hidden="true"></i>
+    Buray</a></span><span class="post-included-in">&nbsp;收录于 <a href="/categories/%E7%AC%94%E8%AE%B0/" class="post-category" title="分类 - 笔记"><i class="fa-regular fa-folder fa-fw" aria-hidden="true"></i> 笔记</a></span></div><div class="post-meta-line"><span title="发布于 2026-12-18 00:00:00"><i class="fa-solid fa-calendar-days fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-18">2026-12-18</time></span>&nbsp;<span title="更新于 2026-12-18 22:56:54"><i class="fa-regular fa-calendar-check fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-18">2026-12-18</time></span>&nbsp;<span title="4618 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 4700 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 10 分钟</span>&nbsp;</div>
     </div><div class="details toc" id="toc-static" data-kept="false">
         <div class="details-summary toc-title">
-          <span></span>
+          <span>目录</span>
           <span><i class="details-icon fa-solid fa-angle-right" aria-hidden="true"></i></span>
         </div>
         <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
@@ -624,37 +627,34 @@
   <div class="post-info">
     <div class="post-info-line">
       <div class="post-info-mod">
-        <span title="">&nbsp;</span>
+        <span title="更新于 2026-12-18 22:56:54">更新于 2026-12-18&nbsp;</span>
       </div><div class="post-info-license">
             <span><a rel="license external nofollow noopener noreferrer" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a></span>
           </div></div><div class="post-info-line">
-        <div class="post-info-md"><span><a href="/posts/wol-easytier-moonlight/index.md" class="link-to-markdown"></a></span></div>
+        <div class="post-info-md"><span><a href="/posts/wol-easytier-moonlight/index.md" title="阅读原始文档" class="link-to-markdown">阅读原始文档</a></span></div>
         <div class="post-info-share">
-          <span><a href="javascript:void(0);" title=" X" data-sharer="twitter" data-url="https://buray.top/posts/wol-easytier-moonlight/" data-title="家庭主机远程唤醒与远程串流实战指南" data-hashtags="威联通,NAS,WoL,EasyTier,Moonlight,远程串流"><i class="fa-brands fa-x-twitter fa-fw" aria-hidden="true"></i></a>
-  <a href="javascript:void(0);" title=" Facebook" data-sharer="facebook" data-url="https://buray.top/posts/wol-easytier-moonlight/" data-hashtag="威联通"><i class="fa-brands fa-facebook-square fa-fw" aria-hidden="true"></i></a>
-  <a href="javascript:void(0);" title=" 微博" data-sharer="weibo" data-url="https://buray.top/posts/wol-easytier-moonlight/" data-title="家庭主机远程唤醒与远程串流实战指南"><i class="fa-brands fa-weibo fa-fw" aria-hidden="true"></i></a>
-  </span>
+          <span><a href="javascript:void(0);" title="分享到微博" data-sharer="weibo" data-url="https://buray.top/posts/wol-easytier-moonlight/" data-title="家庭主机远程唤醒与远程串流实战指南"><i class="fa-brands fa-weibo fa-fw" aria-hidden="true"></i></a><a href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fburay.top%2Fposts%2Fwol-easytier-moonlight%2F&amp;title=%E5%AE%B6%E5%BA%AD%E4%B8%BB%E6%9C%BA%E8%BF%9C%E7%A8%8B%E5%94%A4%E9%86%92%E4%B8%8E%E8%BF%9C%E7%A8%8B%E4%B8%B2%E6%B5%81%E5%AE%9E%E6%88%98%E6%8C%87%E5%8D%97&amp;desc=%E5%AE%B6%E5%BA%AD%E4%B8%BB%E6%9C%BA%E8%BF%9C%E7%A8%8B%E5%94%A4%E9%86%92%E4%B8%8E%E8%BF%9C%E7%A8%8B%E4%B8%B2%E6%B5%81%E5%AE%9E%E6%88%98%E6%8C%87%E5%8D%97&amp;pics=https%3A%2F%2Fimg.buray.top%2Fblog%2Fimg%2Fa6c9b1f7-6da1-4978-bedf-29b03325cace.webp&amp;site=Buray%27s&#43;Blog" target="_blank" rel="noopener noreferrer" title="分享到 QQ"><i class="fa-brands fa-qq fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" data-url="https://buray.top/posts/wol-easytier-moonlight/" onclick="(function(el){var u=el.dataset.url;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){alert('链接已复制，请粘贴到微信分享给好友');});}else{window.prompt('请复制链接分享到微信：',u);}})(this);" title="分享到微信"><i class="fa-brands fa-weixin fa-fw" aria-hidden="true"></i></a></span>
         </div>
       </div></div>
 
   <div class="post-info-more">
-    <section class="post-tags"><i class="fa-solid fa-tags fa-fw me-1" aria-hidden="true"></i><a href="/tags/%E5%A8%81%E8%81%94%E9%80%9A/" class="post-tag" title=" - 威联通">威联通</a><a href="/tags/nas/" class="post-tag" title=" - NAS">NAS</a><a href="/tags/wol/" class="post-tag" title=" - WoL">WoL</a><a href="/tags/easytier/" class="post-tag" title=" - EasyTier">EasyTier</a><a href="/tags/moonlight/" class="post-tag" title=" - Moonlight">Moonlight</a><a href="/tags/%E8%BF%9C%E7%A8%8B%E4%B8%B2%E6%B5%81/" class="post-tag" title=" - 远程串流">远程串流</a></section>
+    <section class="post-tags"><i class="fa-solid fa-tags fa-fw me-1" aria-hidden="true"></i><a href="/tags/%E5%A8%81%E8%81%94%E9%80%9A/" class="post-tag" title="标签 - 威联通">威联通</a><a href="/tags/nas/" class="post-tag" title="标签 - NAS">NAS</a><a href="/tags/wol/" class="post-tag" title="标签 - WoL">WoL</a><a href="/tags/easytier/" class="post-tag" title="标签 - EasyTier">EasyTier</a><a href="/tags/moonlight/" class="post-tag" title="标签 - Moonlight">Moonlight</a><a href="/tags/%E8%BF%9C%E7%A8%8B%E4%B8%B2%E6%B5%81/" class="post-tag" title="标签 - 远程串流">远程串流</a></section>
     <section>
-      <span><a href="javascript:void(0);" onclick="window.history.back();"></a></span>&nbsp;|&nbsp;<span><a href="/"></a></span>
+      <span><a href="javascript:void(0);" onclick="window.history.back();">返回</a></span>&nbsp;|&nbsp;<span><a href="/">主页</a></span>
     </section>
   </div><div class="post-nav"><a href="/posts/arduino-program-reference/" class="post-nav-item" rel="prev" title="Arduino编程语句参考"><i class="fa-solid fa-angle-left fa-fw" aria-hidden="true"></i>Arduino编程语句参考</a></div>
 </div>
 </article>
 
-  <aside class="toc" id="toc-auto" aria-label=""><h2 class="toc-title">&nbsp;<i class="toc-icon fa-solid fa-angle-down fa-fw" aria-hidden="true"></i></h2>
+  <aside class="toc" id="toc-auto" aria-label="目录"><h2 class="toc-title">目录&nbsp;<i class="toc-icon fa-solid fa-angle-down fa-fw" aria-hidden="true"></i></h2>
       <div class="toc-content" id="toc-content-auto"></div></aside></main><footer class="footer">
     <div class="footer-container"><div class="footer-line copyright" itemscope itemtype="http://schema.org/CreativeWork"><i class="fa-regular fa-copyright fa-fw" aria-hidden="true"></i>
             <span itemprop="copyrightYear">2022 - 2026</span><span class="author" itemprop="copyrightHolder">
               <a href="https://buray.top"target="_blank" rel="external nofollow noopener noreferrer">Buray</a></span></div></div>
-  </footer></div><div class="widgets"><div class="fixed-buttons animate__faster d-none"><div class="fixed-button back-to-top" role="button" aria-label=""><i class="fa-solid fa-arrow-up fa-fw" aria-hidden="true"></i><span class="variant-numeric d-none">0%</span>
+  </footer></div><div class="widgets"><div class="fixed-buttons animate__faster d-none"><div class="fixed-button back-to-top" role="button" aria-label="回到顶部"><i class="fa-solid fa-arrow-up fa-fw" aria-hidden="true"></i><span class="variant-numeric d-none">0%</span>
         </div></div><div id="mask"></div><noscript>
-    <div class="noscript-warning"></div>
+    <div class="noscript-warning">该网站在启用 JavaScript 的情况下效果最佳。</div>
   </noscript>
 </div><link rel="preload" href="/lib/katex/katex.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="/lib/katex/katex.min.css"></noscript><link rel="stylesheet" href="/lib/cookieconsent/cookieconsent.min.css"><script src="/lib/autocomplete/autocomplete.min.js" defer></script><script src="/lib/fuse/fuse.min.js" defer></script><script src="/lib/sharer/sharer.min.js" async defer></script><script src="/lib/katex/katex.min.js" defer></script><script src="/lib/katex/auto-render.min.js" defer></script><script src="/lib/katex/copy-tex.min.js" defer></script><script src="/lib/katex/mhchem.min.js" defer></script><script src="/lib/cookieconsent/cookieconsent.min.js" defer></script><script src="/lib/pangu/pangu.min.js" defer></script><script src="/js/flyfish.js" defer></script><script>window.config={"code":{"copyTitle":"","editLockTitle":"","editUnLockTitle":"","editable":true,"maxShownLines":10},"comment":{"enable":false},"cookieconsent":{"content":{"dismiss":"","link":"","message":""},"enable":true,"palette":{"button":{"background":"#f0f0f0"},"popup":{"background":"#1aa3ff"}},"theme":"edgeless"},"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":true,"left":"\\begin{equation}","right":"\\end{equation}"},{"display":true,"left":"\\begin{equation*}","right":"\\end{equation*}"},{"display":true,"left":"\\begin{align}","right":"\\end{align}"},{"display":true,"left":"\\begin{align*}","right":"\\end{align*}"},{"display":true,"left":"\\begin{alignat}","right":"\\end{alignat}"},{"display":true,"left":"\\begin{alignat*}","right":"\\end{alignat*}"},{"display":true,"left":"\\begin{gather}","right":"\\end{gather}"},{"display":true,"left":"\\begin{CD}","right":"\\end{CD}"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"}],"strict":false},"pangu":{"enable":true,"selector":"article"},"search":{"distance":100,"findAllMatches":false,"fuseIndexURL":"/search.json","highlightTag":"em","ignoreFieldNorm":false,"ignoreLocation":false,"isCaseSensitive":false,"location":0,"maxResultLength":10,"minMatchCharLength":2,"noResultsFound":"","snippetLength":30,"threshold":0.3,"type":"fuse","useExtendedSearch":false},"version":"v0.3.20"};</script><script src="/js/theme.min.js" defer></script></body>
+    <noscript><link rel="stylesheet" href="/lib/katex/katex.min.css"></noscript><link rel="stylesheet" href="/lib/cookieconsent/cookieconsent.min.css"><script src="/lib/autocomplete/autocomplete.min.js" defer></script><script src="/lib/fuse/fuse.min.js" defer></script><script src="/lib/sharer/sharer.min.js" async defer></script><script src="/lib/katex/katex.min.js" defer></script><script src="/lib/katex/auto-render.min.js" defer></script><script src="/lib/katex/copy-tex.min.js" defer></script><script src="/lib/katex/mhchem.min.js" defer></script><script src="/lib/cookieconsent/cookieconsent.min.js" defer></script><script src="/lib/pangu/pangu.min.js" defer></script><script src="/js/flyfish.js" defer></script><script>window.config={"code":{"copyTitle":"复制到剪贴板","editLockTitle":"锁定可编辑代码块","editUnLockTitle":"解锁可编辑代码块","editable":true,"maxShownLines":10},"comment":{"enable":false},"cookieconsent":{"content":{"dismiss":"同意","link":"了解更多","message":"本网站使用 Cookies 来改善您的浏览体验。"},"enable":true,"palette":{"button":{"background":"#f0f0f0"},"popup":{"background":"#1aa3ff"}},"theme":"edgeless"},"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":true,"left":"\\begin{equation}","right":"\\end{equation}"},{"display":true,"left":"\\begin{equation*}","right":"\\end{equation*}"},{"display":true,"left":"\\begin{align}","right":"\\end{align}"},{"display":true,"left":"\\begin{align*}","right":"\\end{align*}"},{"display":true,"left":"\\begin{alignat}","right":"\\end{alignat}"},{"display":true,"left":"\\begin{alignat*}","right":"\\end{alignat*}"},{"display":true,"left":"\\begin{gather}","right":"\\end{gather}"},{"display":true,"left":"\\begin{CD}","right":"\\end{CD}"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"}],"strict":false},"pangu":{"enable":true,"selector":"article"},"search":{"distance":100,"findAllMatches":false,"fuseIndexURL":"/search.json","highlightTag":"em","ignoreFieldNorm":false,"ignoreLocation":false,"isCaseSensitive":false,"location":0,"maxResultLength":10,"minMatchCharLength":2,"noResultsFound":"没有找到结果","snippetLength":30,"threshold":0.3,"type":"fuse","useExtendedSearch":false},"version":"v0.3.20"};</script><script src="/js/theme.min.js" defer></script></body>
 </html>
