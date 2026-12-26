@@ -20,6 +20,8 @@
 
 远程操作流程：外网终端连入 EasyTier → 浏览器打开 UpSnap 唤醒主机 → 主机开机后自动连入 EasyTier → Moonlight 通过虚拟 IP 串流。
 
+![](https://img.buray.top/blog/img/1a8eefb6-d15a-491e-ad72-980baa985b26.webp)
+
 ### 1.2 为什么需要 NAS 常开
 
 网络唤醒（WoL）依赖**二层广播的魔术包**，目标主机关机时网卡只认得同一个局域网里的广播帧。三层 VPN 无法转发二层广播，所以必须有一台局域网内常开的设备代为发送——这里由 24 小时开机的 NAS 承担。
@@ -29,6 +31,8 @@
 ---
 
 ## 二、部署步骤
+
+![](https://img.buray.top/blog/img/ad305e24-9fbe-4dae-97b3-c5af21be46c0.webp)
 
 ### 2.1 NAS 端安装 UpSnap（图形化唤醒）
 
